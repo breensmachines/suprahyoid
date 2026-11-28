@@ -115,7 +115,7 @@ details[open] summary{color:var(--ink)}
  .card h3 .hint{display:none}
  .septFloat{top:8px;left:8px;font-size:12px;padding:7px 10px}
 }
-#parts .eye{display:inline-block;width:16px;margin-right:4px;cursor:pointer;opacity:.8;font-size:11px;text-align:center}#parts .eye:hover{opacity:1}@media (max-width:1100px){#app{grid-template-columns:230px minmax(0,1fr) 250px;grid-template-rows:48px 1fr}#right{grid-column:auto;border-left:1px solid var(--line);border-top:0}.mpr{flex-direction:column}.mprv{flex:none}}@media (max-width:760px){#app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 56vh auto auto}#right{display:block!important;grid-row:3;grid-column:1;border-left:0;border-top:1px solid var(--line)}#left{grid-row:4}#rslots{flex-direction:row}.mprv{flex:1;min-width:0;height:min(34vw,240px)}.mprv canvas{width:100%;height:100%}.mpr .row{flex-wrap:wrap}}</style>
+#parts .eye{display:inline-block;width:16px;margin-right:4px;cursor:pointer;opacity:.8;font-size:11px;text-align:center}#parts .eye:hover{opacity:1}@media (max-width:1100px){#app{grid-template-columns:230px minmax(0,1fr) 250px;grid-template-rows:48px 1fr}#right{grid-column:auto;border-left:1px solid var(--line);border-top:0}.mpr{flex-direction:column}.mprv{flex:none}}@media (max-width:760px){#app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 56vh auto auto auto}#mobTop{display:block!important;grid-row:3;grid-column:1;padding:10px 14px;border-top:1px solid var(--line)}#right{display:block!important;grid-row:4;grid-column:1;border-left:0;border-top:1px solid var(--line)}#left{grid-row:5}#rslots{flex-direction:row}.mprv{flex:1;min-width:0;height:min(34vw,240px)}.mprv canvas{width:100%;height:100%}.mpr .row{flex-wrap:wrap}}</style>
 
 </head>
 <body>
@@ -164,6 +164,7 @@ details[open] summary{color:var(--ink)}
   <div id="loading"><div id="ltxt">Loading meshes…</div><div id="bar"><i></i></div></div>
   </div>
 </main>
+<div id="mobTop" style="display:none"><div class="ctl" id="mobTopCtl"></div></div>
 <aside id="right">
   <div class="mpr">
     <div class="row" style="justify-content:space-between">
@@ -1204,6 +1205,14 @@ function loop(){ requestAnimationFrame(loop); if (STU()) dirty = true; if (dirty
     cut.pos = V3.dot(V3.mul(V3.add(EXTRA.fh.porionL, EXTRA.fh.porionR), 0.5), Sn) + dc.mm; cutPos.value = cut.pos; cutPos.disabled = false; dirty = true; }
   window.__ready = true;
 })();
+
+/* mobile: put mandible/maxilla toggles and jaw opening above the MPRs */
+(function(){ const ids = () => [document.getElementById('tog_mand'), document.getElementById('tog_maxilla')].map(i => i && i.closest('label')).concat([document.getElementById('jOpenLbl'), document.getElementById('jOpen')]).filter(Boolean);
+  const mq = matchMedia('(max-width: 760px)'), box = document.getElementById('mobTopCtl');
+  const place = () => { const els = ids(); if (!box || !els.length) return;
+    if (mq.matches){ els.forEach(e => box.appendChild(e)); }
+    else { const a = document.getElementById('explodeLbl'); els.forEach(e => a.before(e)); } };
+  place(); mq.addEventListener('change', place); })();
 
 </script>
 </body>
