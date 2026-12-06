@@ -115,7 +115,25 @@ details[open] summary{color:var(--ink)}
  .card h3 .hint{display:none}
  .septFloat{top:8px;left:8px;font-size:12px;padding:7px 10px}
 }
-#parts .eye{display:inline-block;width:16px;margin-right:4px;cursor:pointer;opacity:.8;font-size:11px;text-align:center}#parts .eye:hover{opacity:1}@media (max-width:1100px){#app{grid-template-columns:230px minmax(0,1fr) 250px;grid-template-rows:48px 1fr}#right{grid-column:auto;border-left:1px solid var(--line);border-top:0}.mpr{flex-direction:column}.mprv{flex:none}}@media (max-width:760px){#app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 56vh auto auto auto}#mobTop{display:block!important;grid-row:3;grid-column:1;padding:10px 14px;border-top:1px solid var(--line)}#right{display:block!important;grid-row:4;grid-column:1;border-left:0;border-top:1px solid var(--line)}#left{grid-row:5}#rslots{flex-direction:row}.mprv{flex:1;min-width:0;height:min(34vw,240px)}.mprv canvas{width:100%;height:100%}.mpr .row{flex-wrap:wrap}}</style>
+#parts .eye{display:inline-block;width:16px;margin-right:4px;cursor:pointer;opacity:.8;font-size:11px;text-align:center}#parts .eye:hover{opacity:1}@media (max-width:1100px){#app{grid-template-columns:230px minmax(0,1fr) 250px;grid-template-rows:48px 1fr}#right{grid-column:auto;border-left:1px solid var(--line);border-top:0}.mpr{flex-direction:column}.mprv{flex:none}}@media (max-width:760px){#app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 56vh auto auto auto}#mobTop{display:block!important;grid-row:3;grid-column:1;padding:10px 14px;border-top:1px solid var(--line)}#right{display:block!important;grid-row:4;grid-column:1;border-left:0;border-top:1px solid var(--line)}#left{grid-row:5}#rslots{flex-direction:row}.mprv{flex:1;min-width:0;height:min(34vw,240px)}.mprv canvas{width:100%;height:100%}.mpr .row{flex-wrap:wrap}}#dxPanel{position:absolute;inset:0;z-index:6;background:radial-gradient(ellipse at 40% 30%,#161b23,#0b0e13);display:flex;flex-direction:column;padding:10px 12px;gap:8px;overflow:hidden}
+#dxPanel .dxbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#dxPanel .dxbar .tbtn.on{background:#e8c27a;color:#1a1a1a;border-color:#e8c27a}
+#dxPanel .dxscrub{flex:1;min-width:120px}
+#dxPanel .dxwrap{flex:1;min-height:0;display:flex;gap:12px;align-items:stretch}
+#dxPanel .dxsag{height:100%;flex:0 0 auto;max-width:48%;touch-action:none}
+#dxPanel .dxaxw{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+#dxPanel .dxax{width:100%;max-height:62%;background:rgba(255,255,255,.02);border:1px solid #262c35;border-radius:10px}
+#dxPanel .dxaxcap{font:12px "IBM Plex Sans",system-ui,sans-serif;color:#9aa6b2}
+#dxPanel .dxkey{display:flex;flex-wrap:wrap;gap:4px 12px;font:11.5px "IBM Plex Sans",system-ui,sans-serif;color:#c9d1da}
+#dxPanel .dxkey i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#dxPanel .dxcap{min-height:64px;font:13.5px/1.45 "IBM Plex Sans",system-ui,sans-serif;color:#e6e9ee;background:rgba(0,0,0,.35);border:1px solid #262c35;border-radius:10px;padding:8px 12px}
+#dxPanel .dxhov{color:#cfe0f2;margin-bottom:4px}
+#dxPanel .dxc{cursor:help}
+@media (max-width:760px){#dxPanel .dxwrap{flex-direction:column}#dxPanel .dxsag{height:56%;max-width:100%;align-self:center}#dxPanel .dxax{max-height:none}}
+#mouthBtn{position:absolute;left:14px;top:14px;z-index:7;padding:9px 14px;border-radius:999px;border:1px solid #e8c27a;background:rgba(20,24,31,.88);color:#f3e2bc;font:600 13px "IBM Plex Sans",system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4);backdrop-filter:blur(4px)}
+#mouthBtn:hover{background:#e8c27a;color:#15181e}#mouthBtn.busy{opacity:.85}
+@media (max-width:760px){#mouthBtn{top:10px;left:10px;padding:8px 12px;font-size:12px}}
+</style>
 
 </head>
 <body>
@@ -132,7 +150,7 @@ details[open] summary{color:var(--ink)}
   <div class="card">
     <h3>Display</h3>
     <div class="ctl">
-      <label for="jOpen" id="jOpenLbl">Jaw opening</label><input id="jOpen" type="range" min="0" max="1" step="0.005" value="0"><label for="explode" id="explodeLbl">Explode</label><input id="explode" type="range" min="0" max="1" step="0.005" value="0">
+      <div class="chk" id="ahhRow" style="display:none;grid-column:1/-1;margin-left:26px"><label><input type="checkbox" id="ahh"> Ahh stop!</label></div><label for="jOpen" id="jOpenLbl">Jaw opening</label><input id="jOpen" type="range" min="0" max="1" step="0.005" value="0"><label for="explode" id="explodeLbl">Explode</label><input id="explode" type="range" min="0" max="1" step="0.005" value="0">
       <label for="ctx">Context</label><input id="ctx" type="range" min="0" max="1" step="0.01" value="0.12">
       <label for="jProt">Protrusion</label><input id="jProt" type="range" min="0" max="1" step="0.005" value="0"><label for="jLat">Lateral (R ← → L)</label><input id="jLat" type="range" min="-1" max="1" step="0.005" value="0"><label for="jBook">Open L/R halves (book, hinged at TMJs)</label><input id="jBook" type="range" min="0" max="1" step="0.005" value="0"><label></label><button id="jReset" class="tbtn" type="button">Reset jaw</button><label for="jaw" id="jawRow" style="display:none">Jaw (TMJ)</label><input id="jaw" type="range" min="0" max="1" step="0.005" value="0" style="display:none">
       <div id="volCtl" style="display:none;grid-column:1/-1"><div class="ctl"><label for="vthr">Bone threshold</label><input id="vthr" type="range" min="40" max="500" step="5" value="130"><label for="vq">Quality</label><select id="vq"><option value="1">Standard</option><option value="2">High (slower)</option></select></div><div class="hint" style="margin-top:4px">Volume mode renders the CT itself (opacity from HU), colored by label. Explode is off in this mode.</div></div>
@@ -140,7 +158,7 @@ details[open] summary{color:var(--ink)}
       <label class="chk" id="otherRow" style="display:none"><input type="checkbox" id="showOther" checked> Show context (airway)</label>
       <label class="chk" id="softRow" style="display:none"><input type="checkbox" id="colorSoft"> Colorize septum &amp; inferior turbinates</label><label class="chk" id="softSepRow" style="display:none"><input type="checkbox" id="showSoftSept"> Show septal soft tissue</label>
       <input type="checkbox" id="showContra" style="display:none">
-      <label for="cmode">Colors</label><select id="cmode"><option value="visage">Visage legend</option><option value="distinct">Distinct per part</option></select>
+      <label for="cmode">Muscle colours</label><select id="cmode"><option value="tint">Tinted by nerve</option><option value="visage">Realistic</option><option value="nerve">By nerve (vivid)</option><option value="distinct">Distinct per part</option></select><div id="nerveKey" style="grid-column:1/-1;display:none;font-size:11px;line-height:1.5;color:var(--mute,#9aa)"><span style="display:inline-block;margin-right:10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#c83030;margin-right:4px"></span>CN V3 — masticators</span><span style="display:inline-block;margin-right:10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#e6b03e;margin-right:4px"></span>CN V3 — tensor veli palatini, mylohyoid, ant. digastric</span><span style="display:inline-block;margin-right:10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#965cc4;margin-right:4px"></span>CN X (pharyngeal plexus)</span><span style="display:inline-block;margin-right:10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#28a6a0;margin-right:4px"></span>CN IX</span><span style="display:inline-block;margin-right:10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#4ea852;margin-right:4px"></span>CN XII</span><span style="display:inline-block;margin-right:10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#4688d6;margin-right:4px"></span>CN VII</span><span style="display:inline-block;margin-right:10px"><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#9c6c46;margin-right:4px"></span>C1–C4</span></div>
     </div>
   </div>
   <div class="card"><h3>Parts <span class="hint">· click to isolate, ⇧/⌘-click to toggle (tap toggles on phones)</span></h3><ul class="parts" id="parts"></ul></div>
@@ -148,7 +166,7 @@ details[open] summary{color:var(--ink)}
     <details><summary>How this model was made</summary><div class="note" style="margin-top:8px"><p><b>Left muscles (traced):</b> recovered from Matt B's Visage review video (224 frames, one per 0.45 mm slice, registered at r≈0.96), then cleaned. Holes and seams were filled into unlabelled tissue only, then smoothed with a volume-preserving threshold.</p><p><b>Right muscles (mirrored):</b> flipped across the midsagittal plane, rigidly aligned (0.9° yaw), then deformably registered with TV-L1 optical flow. Each boundary was refined to the right-side signal within ±1.35 mm, using that muscle's intensity profile from the left tracing.</p><p><b>Masseter, temporalis, longus:</b> seeded watershed on the MR gradient. Seeds compete with Matt's muscles, with fat, bone and air, and with deep brain and tongue. The masseter and temporalis are split at the zygomatic arch and the coronoid/ramus. <b>Constrictors:</b> muscle-intensity shell around the posterior and lateral pharyngeal airway. <b>Vessels:</b> flow voids tracked slice to slice, stopped where the lumen widens into bone. <b>Mandible:</b> dark cortex detected against the local background, limited to a zone around the masticator muscles and lower face, and filled between the cortical plates. <b>Styloids:</b> tapered rods fitted through the styloid-muscle origins. <b>Fascia:</b> smoothed hulls and ruled sheets between the segmented structures.</p><p><b>Regularization (all structures):</b> closing into free voxels, opening to cut diverticula, signed-distance Gaussian smoothing, hole filling and a tunnel check. Every structure is one closed surface with sphere topology (Euler χ = 2). The buccinator could not be separated on this T1, and the sternocleidomastoids are cut off by the field of view, so neither is included. The skull base is omitted: on T1, CSF and dural sinuses are as dark as bone, which made an MR-derived skull base unreliable.</p></div></details>
   </div>
 </aside>
-<main id="main">
+<main id="main"><div id="dxPanel" style="display:none"></div><button id="mouthBtn" title="Play a slow opening or closing of the jaw">👄 Open mouth</button>
   <div id="v3d" class="inmain">
   <canvas id="gl"></canvas><canvas id="lbl" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
   <div id="tip"></div>
@@ -181,6 +199,8 @@ details[open] summary{color:var(--ink)}
 </aside>
 </div>
 <script>
+const NERVE = {"17": [200, 40, 40], "18": [200, 40, 40], "19": [236, 98, 62], "20": [236, 98, 62], "1": [214, 64, 108], "9": [214, 64, 108], "2": [160, 26, 52], "10": [160, 26, 52], "3": [232, 150, 60], "11": [232, 150, 60], "26": [226, 176, 62], "27": [226, 176, 62], "24": [246, 204, 96], "25": [246, 204, 96], "4": [150, 92, 196], "12": [150, 92, 196], "23": [118, 74, 170], "5": [40, 166, 160], "13": [40, 166, 160], "6": [78, 168, 82], "14": [78, 168, 82], "60": [150, 196, 110], "8": [70, 136, 214], "16": [70, 136, 214], "28": [70, 136, 214], "29": [70, 136, 214], "7": [110, 176, 236], "15": [110, 176, 236], "32": [86, 110, 200], "33": [86, 110, 200], "21": [156, 108, 70], "22": [156, 108, 70], "38": [246, 240, 224], "39": [246, 240, 224]};
+const LABSEL = {"skull": [55, 56, 63, 64, 65, 66, 57, 58, 50, 51, 60], "bones": [50, 51, 52, 53, 54], "fom": [24, 25, 26, 27, 28, 29, 54, 7, 15], "jaw": [50, 51, 17, 18, 19, 20, 1, 9, 2, 10, 24, 25, 26, 27, 54, 63, 64], "styloid": [5, 13, 6, 14, 7, 15, 8, 16, 52, 53], "fascia": [40, 41, 42, 43, 44, 45, 46, 47], "pps": [3, 11, 4, 12, 2, 10, 23, 30, 31, 34, 35]};
 'use strict';
 const DATA = {"mesh":{"center":[85.36144848876974,72.34680159044694,77.19310705595326]},"vol":{"dims":[384,512,432],"px":0.4495,"dz":0.449,"ipp":[0.0,0.0,0.0],"win":[0,1000],"atlas":{"per":16,"cols":4,"n":27}},"labels":[{"id":1,"name":"Lateral pterygoid L","bone":"Lateral pterygoid","color":[158,40,54],"cat":"Muscles of Mastication","group":"Lateral pterygoid","side":"L","sideLabel":"Left \u00b7 traced"},{"id":9,"name":"Lateral pterygoid R","bone":"Lateral pterygoid","color":[158,40,54],"cat":"Muscles of Mastication","group":"Lateral pterygoid","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":2,"name":"Medial pterygoid L","bone":"Medial pterygoid","color":[136,34,46],"cat":"Muscles of Mastication","group":"Medial pterygoid","side":"L","sideLabel":"Left \u00b7 traced"},{"id":10,"name":"Medial pterygoid R","bone":"Medial pterygoid","color":[136,34,46],"cat":"Muscles of Mastication","group":"Medial pterygoid","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":3,"name":"Tensor veli palatini L","bone":"Tensor veli palatini","color":[218,120,128],"cat":"Soft Palate","group":"Tensor veli palatini","side":"L","sideLabel":"Left \u00b7 traced"},{"id":11,"name":"Tensor veli palatini R","bone":"Tensor veli palatini","color":[218,120,128],"cat":"Soft Palate","group":"Tensor veli palatini","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":4,"name":"Levator veli palatini L","bone":"Levator veli palatini","color":[194,90,112],"cat":"Soft Palate","group":"Levator veli palatini","side":"L","sideLabel":"Left \u00b7 traced"},{"id":12,"name":"Levator veli palatini R","bone":"Levator veli palatini","color":[194,90,112],"cat":"Soft Palate","group":"Levator veli palatini","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":5,"name":"Stylopharyngeus L","bone":"Stylopharyngeus","color":[190,100,72],"cat":"Styloid Muscles","group":"Stylopharyngeus","side":"L","sideLabel":"Left \u00b7 traced"},{"id":13,"name":"Stylopharyngeus R","bone":"Stylopharyngeus","color":[190,100,72],"cat":"Styloid Muscles","group":"Stylopharyngeus","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":6,"name":"Styloglossus L","bone":"Styloglossus","color":[166,80,60],"cat":"Styloid Muscles","group":"Styloglossus","side":"L","sideLabel":"Left \u00b7 traced"},{"id":14,"name":"Styloglossus R","bone":"Styloglossus","color":[166,80,60],"cat":"Styloid Muscles","group":"Styloglossus","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":7,"name":"Stylohyoid L","bone":"Stylohyoid","color":[208,120,88],"cat":"Styloid Muscles","group":"Stylohyoid","side":"L","sideLabel":"Left \u00b7 traced"},{"id":15,"name":"Stylohyoid R","bone":"Stylohyoid","color":[208,120,88],"cat":"Styloid Muscles","group":"Stylohyoid","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":8,"name":"Digastric, posterior belly L","bone":"Digastric, posterior belly","color":[146,66,56],"cat":"Digastric","group":"Digastric, posterior belly","side":"L","sideLabel":"Left \u00b7 traced"},{"id":16,"name":"Digastric, posterior belly R","bone":"Digastric, posterior belly","color":[146,66,56],"cat":"Digastric","group":"Digastric, posterior belly","side":"R","sideLabel":"Right \u00b7 mirrored, unverified"},{"id":17,"name":"Masseter L","bone":"Masseter","color":[178,52,48],"cat":"Muscles of Mastication","group":"Masseter","side":"L","sideLabel":"Left \u00b7 auto"},{"id":18,"name":"Masseter R","bone":"Masseter","color":[178,52,48],"cat":"Muscles of Mastication","group":"Masseter","side":"R","sideLabel":"Right \u00b7 auto"},{"id":19,"name":"Temporalis L","bone":"Temporalis","color":[198,78,60],"cat":"Muscles of Mastication","group":"Temporalis","side":"L","sideLabel":"Left \u00b7 auto"},{"id":20,"name":"Temporalis R","bone":"Temporalis","color":[198,78,60],"cat":"Muscles of Mastication","group":"Temporalis","side":"R","sideLabel":"Right \u00b7 auto"},{"id":21,"name":"Longus capitis / colli L","bone":"Longus capitis / colli","color":[118,40,50],"cat":"Prevertebral","group":"Longus capitis / colli","side":"L","sideLabel":"Left \u00b7 auto"},{"id":22,"name":"Longus capitis / colli R","bone":"Longus capitis / colli","color":[118,40,50],"cat":"Prevertebral","group":"Longus capitis / colli","side":"R","sideLabel":"Right \u00b7 auto"},{"id":32,"name":"Buccinator L","bone":"Buccinator","color":[188,90,96],"cat":"Pharynx","group":"Buccinator","side":"L","sideLabel":"Left \u00b7 auto, sheet"},{"id":33,"name":"Buccinator R","bone":"Buccinator","color":[188,90,96],"cat":"Pharynx","group":"Buccinator","side":"R","sideLabel":"Right \u00b7 auto, sheet"},{"id":38,"name":"Pterygomandibular raphe L","bone":"Pterygomandibular raphe","color":[242,234,216],"cat":"Pharynx","group":"Pterygomandibular raphe","side":"L","sideLabel":"Left \u00b7 inferred"},{"id":39,"name":"Pterygomandibular raphe R","bone":"Pterygomandibular raphe","color":[242,234,216],"cat":"Pharynx","group":"Pterygomandibular raphe","side":"R","sideLabel":"Right \u00b7 inferred"},{"id":23,"name":"Pharyngeal constrictors (approx.)","bone":"Pharyngeal constrictors","color":[170,74,90],"cat":"Pharynx","group":"Pharyngeal constrictors"},{"id":30,"name":"Internal carotid artery L","bone":"Internal carotid artery","color":[238,28,42],"cat":"Vessels","group":"Internal carotid artery","side":"L","sideLabel":"Left"},{"id":31,"name":"Internal carotid artery R","bone":"Internal carotid artery","color":[238,28,42],"cat":"Vessels","group":"Internal carotid artery","side":"R","sideLabel":"Right"},{"id":34,"name":"Internal jugular vein L","bone":"Internal jugular vein","color":[70,105,225],"cat":"Vessels","group":"Internal jugular vein","side":"L","sideLabel":"Left"},{"id":35,"name":"Internal jugular vein R","bone":"Internal jugular vein","color":[70,105,225],"cat":"Vessels","group":"Internal jugular vein","side":"R","sideLabel":"Right"},{"id":36,"name":"Vertebral artery L","bone":"Vertebral artery","color":[240,92,36],"cat":"Vessels","group":"Vertebral artery","side":"L","sideLabel":"Left"},{"id":37,"name":"Vertebral artery R","bone":"Vertebral artery","color":[240,92,36],"cat":"Vessels","group":"Vertebral artery","side":"R","sideLabel":"Right"},{"id":40,"name":"Masticator space fascia L","bone":"Masticator space fascia","color":[236,236,250],"cat":"Fascia (inferred)","group":"Masticator space fascia","side":"L","sideLabel":"Left"},{"id":41,"name":"Masticator space fascia R","bone":"Masticator space fascia","color":[236,236,250],"cat":"Fascia (inferred)","group":"Masticator space fascia","side":"R","sideLabel":"Right"},{"id":42,"name":"Tensor-vascular-styloid fascia L","bone":"Tensor-vascular-styloid fascia","color":[255,236,140],"cat":"Fascia (inferred)","group":"Tensor-vascular-styloid fascia","side":"L","sideLabel":"Left"},{"id":43,"name":"Tensor-vascular-styloid fascia R","bone":"Tensor-vascular-styloid fascia","color":[255,236,140],"cat":"Fascia (inferred)","group":"Tensor-vascular-styloid fascia","side":"R","sideLabel":"Right"},{"id":44,"name":"Carotid sheath L","bone":"Carotid sheath","color":[170,215,255],"cat":"Fascia (inferred)","group":"Carotid sheath","side":"L","sideLabel":"Left"},{"id":45,"name":"Carotid sheath R","bone":"Carotid sheath","color":[170,215,255],"cat":"Fascia (inferred)","group":"Carotid sheath","side":"R","sideLabel":"Right"},{"id":46,"name":"Buccopharyngeal fascia","bone":"Buccopharyngeal fascia","color":[255,195,195],"cat":"Fascia (inferred)","group":"Buccopharyngeal fascia"},{"id":47,"name":"Prevertebral fascia","bone":"Prevertebral fascia","color":[200,250,200],"cat":"Fascia (inferred)","group":"Prevertebral fascia"},{"id":50,"name":"Mandible L","bone":"Mandible","color":[232,224,206],"cat":"Maxilla & Mandible","group":"Mandible","side":"L","sideLabel":"Left half"},{"id":51,"name":"Mandible R","bone":"Mandible","color":[232,224,206],"cat":"Maxilla & Mandible","group":"Mandible","side":"R","sideLabel":"Right half"},{"id":68,"name":"Lower teeth L","bone":"Teeth","color":[252,250,243],"cat":"Maxilla & Mandible","group":"Lower teeth","side":"L","sideLabel":"Left"},{"id":69,"name":"Lower teeth R","bone":"Teeth","color":[252,250,243],"cat":"Maxilla & Mandible","group":"Lower teeth","side":"R","sideLabel":"Right"},{"id":67,"name":"Upper teeth","bone":"Teeth","color":[252,250,243],"cat":"Maxilla & Mandible","group":"Upper teeth"},{"id":70,"name":"Parotid gland L","bone":"Parotid gland","color":[226,178,120],"cat":"Salivary Glands","group":"Parotid gland","side":"L","sideLabel":"Left"},{"id":71,"name":"Parotid gland R","bone":"Parotid gland","color":[226,178,120],"cat":"Salivary Glands","group":"Parotid gland","side":"R","sideLabel":"Right"},{"id":72,"name":"Submandibular gland L","bone":"Submandibular gland","color":[214,160,108],"cat":"Salivary Glands","group":"Submandibular gland","side":"L","sideLabel":"Left"},{"id":73,"name":"Submandibular gland R","bone":"Submandibular gland","color":[214,160,108],"cat":"Salivary Glands","group":"Submandibular gland","side":"R","sideLabel":"Right"},{"id":74,"name":"Sublingual gland L","bone":"Sublingual gland","color":[204,146,98],"cat":"Salivary Glands","group":"Sublingual gland","side":"L","sideLabel":"Left"},{"id":75,"name":"Sublingual gland R","bone":"Sublingual gland","color":[204,146,98],"cat":"Salivary Glands","group":"Sublingual gland","side":"R","sideLabel":"Right"},{"id":76,"name":"Parotid (Stensen) duct L","bone":"Parotid (Stensen) duct","color":[250,232,150],"cat":"Salivary Glands","group":"Parotid (Stensen) duct","side":"L","sideLabel":"Left"},{"id":77,"name":"Parotid (Stensen) duct R","bone":"Parotid (Stensen) duct","color":[250,232,150],"cat":"Salivary Glands","group":"Parotid (Stensen) duct","side":"R","sideLabel":"Right"},{"id":78,"name":"Submandibular (Wharton) duct L","bone":"Submandibular (Wharton) duct","color":[250,232,150],"cat":"Salivary Glands","group":"Submandibular (Wharton) duct","side":"L","sideLabel":"Left"},{"id":79,"name":"Submandibular (Wharton) duct R","bone":"Submandibular (Wharton) duct","color":[250,232,150],"cat":"Salivary Glands","group":"Submandibular (Wharton) duct","side":"R","sideLabel":"Right"},{"id":55,"name":"Skull (calvarium & skull base)","bone":"Skull","color":[236,230,214],"cat":"Other bones","group":"Skull & facial bones"},{"id":63,"name":"Zygoma & arch L","bone":"Zygoma","color":[230,220,200],"cat":"Zygomas & Arches","group":"Zygoma","side":"L","sideLabel":"Left"},{"id":64,"name":"Zygoma & arch R","bone":"Zygoma","color":[230,220,200],"cat":"Zygomas & Arches","group":"Zygoma","side":"R","sideLabel":"Right"},{"id":65,"name":"Nasal bones","bone":"Nasal bones","color":[238,228,206],"cat":"Other bones","group":"Skull & facial bones"},{"id":66,"name":"Ethmoid, vomer & nasal conchae","bone":"Ethmoid","color":[226,214,190],"cat":"Other bones","group":"Skull & facial bones"},{"id":56,"name":"Maxilla & hard palate","bone":"Maxilla","color":[232,224,206],"cat":"Maxilla & Mandible","group":"Maxilla"},{"id":57,"name":"Globe L","bone":"Globe","color":[235,240,250],"cat":"Orbit","group":"Globe","side":"L","sideLabel":"Left"},{"id":58,"name":"Globe R","bone":"Globe","color":[235,240,250],"cat":"Orbit","group":"Globe","side":"R","sideLabel":"Right"},{"id":61,"name":"Orbital fat L","bone":"Orbital fat","color":[245,215,120],"cat":"Orbit","group":"Orbital fat","side":"L","sideLabel":"Left"},{"id":62,"name":"Orbital fat R","bone":"Orbital fat","color":[245,215,120],"cat":"Orbit","group":"Orbital fat","side":"R","sideLabel":"Right"},{"id":60,"name":"Tongue","bone":"Tongue","color":[188,98,106],"cat":"Tongue","group":"Tongue"},{"id":54,"name":"Hyoid bone (inferred)","bone":"Hyoid","color":[240,232,212],"cat":"Other bones","group":"Hyoid bone"},{"id":24,"name":"Digastric, anterior belly L","bone":"Digastric, anterior belly","color":[224,132,108],"cat":"Floor of Mouth","group":"Digastric, anterior belly","side":"L","sideLabel":"Left \u00b7 inferred"},{"id":25,"name":"Digastric, anterior belly R","bone":"Digastric, anterior belly","color":[224,132,108],"cat":"Floor of Mouth","group":"Digastric, anterior belly","side":"R","sideLabel":"Right \u00b7 inferred"},{"id":28,"name":"Digastric, posterior belly L","bone":"Digastric, posterior belly","color":[146,66,56],"cat":"Digastric","group":"Digastric, posterior belly","side":"L","sideLabel":"Left \u00b7 inferred tapering continuation + tendon"},{"id":29,"name":"Digastric, posterior belly R","bone":"Digastric, posterior belly","color":[146,66,56],"cat":"Digastric","group":"Digastric, posterior belly","side":"R","sideLabel":"Right \u00b7 inferred tapering continuation + tendon"},{"id":26,"name":"Mylohyoid L","bone":"Mylohyoid","color":[206,112,98],"cat":"Floor of Mouth","group":"Mylohyoid","side":"L","sideLabel":"Left \u00b7 inferred"},{"id":27,"name":"Mylohyoid R","bone":"Mylohyoid","color":[206,112,98],"cat":"Floor of Mouth","group":"Mylohyoid","side":"R","sideLabel":"Right \u00b7 inferred"},{"id":52,"name":"Styloid process L","bone":"Styloid process","color":[240,236,214],"cat":"Other bones","group":"Styloid process","side":"L","sideLabel":"Left \u00b7 model"},{"id":53,"name":"Styloid process R","bone":"Styloid process","color":[240,236,214],"cat":"Other bones","group":"Styloid process","side":"R","sideLabel":"Right \u00b7 model"},{"id":103,"name":"Skin surface (MR)","bone":"Context","color":[236,200,180],"ctxBone":true,"cat":"Context (MR)","group":"Skin"},{"id":102,"name":"Pharyngeal airway (MR)","bone":"Context","color":[228,222,208],"ctxBone":true,"cat":"Context (MR)","group":"Pharyngeal Airway"}]};
 const LAB = {}; DATA.labels.forEach(l => LAB[l.id] = l);
@@ -206,12 +226,12 @@ const Q = { // quaternions [x,y,z,w]
 function perspective(fovy,asp,n,f){const t=1/Math.tan(fovy/2),nf=1/(n-f);return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0];}
 function mat4mul(a,b){const o=new Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;}return o;}
 /* ================= sections & colors ================= */
-const SECTIONS = [{"id": "overview", "name": "Overview", "ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33, 30, 31, 34, 35, 36, 37, 50, 51, 68, 69, 52, 53, 54], "view": "ant", "zoomOut": 1.15, "ctx": [102], "note": "<p>Deep face and upper suprahyoid neck on a post-contrast 3D T1 SPACE MRI (1.5 T, 0.45 mm). The model includes the muscles of mastication, the palatal and styloid muscles, the posterior digastric, the prevertebral longus, the pharyngeal constrictors, the carotid, jugular and vertebral vessels, and the inferred fascial planes. Tick <b>Show fascial planes</b> to add the fascia.</p><p><b>What is traced vs derived.</b> The left pterygoids, palatal, styloid and digastric muscles are Matt B's Visage segmentation. The <b>right</b> side of those eight was mirrored across the midline, warped to the right-side anatomy (deformable registration, NCC 0.58\u21920.80) and refined to the right side's own MR signal within \u00b11.35 mm. It is unverified. The mandible, masseters, temporalis, longus, constrictors and vessels were segmented automatically; the styloid processes are models fitted through Matt's styloid-muscle origins from the MR (seeded watershed and flow-void tracking). The fascial planes are inferred surfaces between those structures. Their side labels in the parts list say which is which.</p>", "ctxOp": 0.06}, {"id": "skull", "name": "Skull, Maxilla, Orbits & Tongue", "big": true, "ids": [55, 63, 64, 65, 66, 56, 67, 50, 51, 68, 69, 57, 58, 61, 62, 60, 54], "explode": "radial", "dist": 8, "view": "latL", "zoomOut": 1.1, "ctx": [], "note": "<p>The <b>skull</b> was traced from the dark inner and outer tables, with the bright marrow (diplo\u00eb) counted as bone: in each slice, rays run out from the brain to the scalp fat, and the outer table and the inner edge of the diplo\u00eb are found along each ray, then smoothed over the whole vault. The scan stops below the vertex, so the top of the vault is <b>inferred</b>: the scalp surface is extended up to its apex (from how its cross-section shrinks over the top slices), and the skull is drawn as a shell inside it at the scalp and bone thickness measured just below. The orbital roofs and the floors of the anterior and middle cranial fossae are filled between the brain and the orbital and masticator contents. The <b>skull base</b> is the dark cortical floor under the brain, with enclosed marrow and air cells filled in. The <b>maxilla</b> includes the upper teeth (black on T1; the crowns are traced tooth by tooth from the dark enamel), the alveolar ridge and the hard palate, which sits above the tongue dorsum and oral air. The <b>globes</b> are the vitreous plus sclera. The <b>orbital fat</b> fills the cone from behind the globe to the orbital apex; the optic nerve and extraocular muscles run through it as channels. The <b>maxilla</b> and the <b>skull &amp; other facial bones</b> have their own checkboxes under Display (showing the skull also shows the maxilla); the <b>skin surface</b> has one too, and its opacity follows the Context slider.</p><p>The <b>midface</b> (maxillary sinus walls, zygomas, nasal bones, ethmoid, vomer and conchae) and the lower <b>occipital, temporal and sphenoid</b> bone were guided by a template: the bone segmentation from the adult sinus CT playground was fitted to this MR (rotation, translation and per-axis scale, matched on the mandible, maxilla and skull), then trimmed to tissue that looks like bone here (not air, brain, orbit, muscle or tongue) and smoothed. Thin walls are approximate. The <b>tongue</b> is the intrinsic and extrinsic muscle mass above the mylohyoid sling, inside the dental arches and in front of the oropharyngeal airway.</p><p>The skull base and orbital walls on T1 are approximate: thin cortex, air cells and CSF are all dark, so the foramina and fine walls are not reliable here.</p>", "ctxOp": 0.06}, {"id": "salivary", "name": "Salivary Glands & Ducts", "big": true, "ids": [70, 71, 72, 73, 74, 75, 76, 77, 78, 79], "explode": "radial", "dist": 6, "view": "latR", "zoomOut": 1.25, "ctx": [50, 51, 68, 69, 17, 18, 26, 27, 32, 33, 60, 54], "ctxMap": {"50": 0.35, "51": 0.35, "68": 0.35, "69": 0.35, "17": 0.2, "18": 0.2, "26": 0.3, "27": 0.3, "32": 0.25, "33": 0.25, "60": 0.15, "54": 0.4}, "note": "<p>The three paired major salivary glands and their ducts. Each was built only in tissue that no other structure here already claims.</p><p>The <b>parotid</b> was traced on the MR as the lobulated, intermediate-to-bright tissue behind the ramus and over the masseter, under the skin and its thin fat. It runs from just below the zygomatic arch and ear canal down to a tail just below the angle. Its <b>anterior (facial) process</b> lies on the outer surface of the masseter and reaches about halfway along it. Its deep lobe passes medial to the ramus, through the stylomandibular tunnel toward the parapharyngeal fat. The retromandibular vein and facial nerve run through it but are not separated here. The two sides were averaged across the midline. The <b>parotid (Stensen) duct</b> leaves the front of the anterior process about 1.5 cm below the arch. It runs forward across the masseter, turns medially just in front of the masseter's anterior border through the buccal fat, and ends where it pierces the <b>buccinator</b> opposite the upper second molar.</p><p>The <b>submandibular gland</b>'s main (superficial) part lies in the submandibular triangle, below and lateral to the mylohyoid, and sits on the muscle's free posterior edge. On this scan the gland is similar in signal to fat and lies fairly medially, against the mylohyoid. Only its upper part is in the scan; the rest is <b>inferred</b> as a smooth continuation below the field of view, like the hyoid and floor of mouth. Its <b>deep process</b> hooks around the free posterior edge and runs about 2.5 cm forward over the upper surface of the mylohyoid into the sublingual space. The <b>submandibular (Wharton) duct</b> leaves the front of the deep process and runs forward above the mylohyoid, medial to the sublingual gland, to the sublingual caruncle beside the frenulum.</p><p>The <b>sublingual gland</b> lies above the mylohyoid against the sublingual fossa of the mandible. Here it is only the thin layer of tissue left between the mandible and the tongue segmentation, so it is thinner than the real gland.</p><p>No other structure gives up voxels in the slice labels. Where the deep process and ducts pass between structures that touch on this scan (mylohyoid, tongue, fascia), their 3D surfaces are allowed to cross those neighbours so that they stay continuous.</p><p>The glands and ducts of the floor of mouth move with the mylohyoid when the jaw moves; the parotid duct moves with the masseter.</p>", "ctxOp": 0.06}, {"id": "bones", "name": "Mandible & Styloids", "big": true, "ids": [50, 51, 68, 69, 52, 53, 54], "explode": "radial", "dist": 6, "view": "latL", "zoomOut": 1.3, "ctx": [5, 13, 6, 14, 7, 15, 17, 18, 19, 20, 2, 10, 1, 9], "ctxMap": {"5": 0.18, "13": 0.18, "6": 0.18, "14": 0.18, "7": 0.18, "15": 0.18, "17": 0.1, "18": 0.1, "19": 0.1, "20": 0.1, "2": 0.1, "10": 0.1, "1": 0.1, "9": 0.1}, "note": "<p>The <b>mandible</b> (automatic, from this MR): the condyles sit in the glenoid fossae, the coronoid processes run up under the temporalis, and the ramus lies between masseter and medial pterygoid, then into the body. On T1 the cortex is dark and the fatty marrow bright. It includes the lower teeth (black on T1), cut at the occlusal plane. The body and symphysis were traced on cross-sections perpendicular to the dental arch, following the outer edge of the dark cortex. The ramus was traced on axial slices and the condyles from their enclosed marrow. The two halves are split on the mandible's own plane of symmetry.</p><p>The <b>styloid processes</b> are <i>models</i>, not segmentations. Each is a tapered rod fitted through the origins of Matt B's three styloid muscles (stylopharyngeus, stylohyoid, styloglossus) and extended up to the skull base. The process itself is too thin to resolve from the neighbouring flow voids on this scan. Faint muscles are shown for their attachments.</p><p>The <b>skull base</b> is not included. On T1, the basal cisterns and dural sinuses are as dark as cortical bone, so an MR-derived skull base was not accurate enough to show. It is best done from CT.</p>", "ctxOp": 0.06}, {"id": "fom", "name": "Floor of Mouth & Hyoid", "big": true, "ids": [24, 25, 26, 27, 28, 29, 54, 50, 51, 7, 15, 8, 16], "explode": "radial", "dist": 6, "view": "inf", "zoomOut": 1.3, "ctx": [102], "ctxMap": {"50": 0.45, "51": 0.45, "102": 0.35}, "note": "<p>This scan ends just below the mandible, so these structures are <b>inferred</b> from the anatomy around them, not segmented. They are built symmetrically about the mandible's plane of symmetry. The <b>hyoid</b> sits where the two stylohyoids, extended along their own course, insert at the junction of the body and greater horns. It has a curved body, tapering greater horns and small lesser horns. Each <b>posterior digastric</b> is continued to its intermediate tendon, which loops past the hyoid there. The <b>anterior belly</b> then runs forward to the digastric fossa beside the chin.</p><p>The <b>mylohyoid</b> sheets run from the mylohyoid line on the inner surface of the mandible (located from the mandible itself) to the midline raphe and the hyoid body, forming the sling of the floor of the mouth.</p>", "ctxOp": 0.06}, {"id": "jaw", "name": "Jaw Motion", "big": true, "ids": [50, 51, 68, 69, 63, 64, 67, 17, 18, 19, 20, 1, 9, 2, 10, 24, 25, 26, 27, 54, 28, 29, 32, 33, 38, 39, 23, 56, 60], "view": "latL", "zoomOut": 1.35, "ctx": [102], "note": "<p>Use the <b>Jaw</b> sliders under Display. <b>Opening</b> hinges the mandible about the axis through both condyles for the first third, then adds forward and downward translation as the condyles glide onto the articular eminences. <b>Protrusion</b> slides the jaw forward. <b>Lateral</b> rotates it about the working-side condyle while the other condyle swings forward and medially, as in a chewing stroke.</p><p>The muscles stretch with the jaw. Each vertex moves by a weight from 0 at its fixed end to 1 at its mandibular insertion. This is a teaching approximation of muscle lengthening, not a biomechanical simulation. Watch the lateral pterygoids pull the condyles forward and the temporalis and masseter lengthen on opening.</p><p>In the floor of the mouth, the <b>anterior digastrics</b> stay straight and shorten (and thicken) between the hyoid and the chin. The <b>mylohyoid</b> sling flattens as the chin swings toward the hyoid. The <b>pterygomandibular raphe</b> stretches between the hamulus and the mandible, and the <b>buccinator</b> and the lower <b>superior constrictor</b> broaden craniocaudally with it, since their parts nearer the mandible follow it. Late in opening the <b>hyoid</b> drops a few millimetres and moves back, as it does when the infrahyoid muscles hold it during wide opening.</p>", "ctxOp": 0.06}, {"id": "buccinator", "name": "Buccinator & Pterygomandibular Raphe", "big": true, "ids": [32, 33, 38, 39, 23], "view": "latL", "zoomOut": 1.4, "ctx": [50, 51, 10, 2, 102], "ctxMap": {"50": 0.3, "51": 0.3, "10": 0.15, "2": 0.15, "102": 0.3}, "note": "<p>The <b>buccinator</b> is a thin sheet in the cheek, lateral to the teeth and medial to the buccal fat pad. It was traced on the MR as the dark muscle line between the bright submucosa and the buccal fat, then smoothed into a sheet. Posteriorly it curves medially behind the last molars to the <b>pterygomandibular raphe</b>. The raphe runs from the pterygoid hamulus down to the mandible just behind the third molar.</p><p>The <b>superior constrictor</b> arises from the other side of the same raphe and sweeps back along the lateral pharyngeal wall, medial to the medial pterygoid, to the posterior pharyngeal wall. The buccinator and superior constrictor together form one continuous buccopharyngeal muscle sheet, interrupted only by the raphe. The raphe is a model drawn between the hamulus and the retromolar mandible, because a tendinous band this thin cannot be resolved here.</p>", "ctxOp": 0.06}, {"id": "mastication", "name": "Muscles of Mastication", "big": true, "ids": [1, 9, 2, 10, 17, 18, 19, 20], "ctx": [50, 51], "ctxMap": {"50": 0.55, "51": 0.55}, "explode": "radial", "dist": 12, "view": "latL", "zoomOut": 1.25, "note": "<p>All four muscles of mastication (V3). The <b>temporalis</b> fans from the temporal fossa, passes deep to the zygomatic arch and inserts on the coronoid process. The <b>masseter</b> runs from the arch to the lateral ramus and angle. The <b>medial pterygoid</b> mirrors the masseter on the inner face of the ramus, completing the sling around the angle. The <b>lateral pterygoid</b> runs nearly horizontally back to the condyle and disc.</p><p>Drag <b>Explode</b> to separate them. The masseter and temporalis are automatic segmentations, split at the zygomatic arch and the coronoid/ramus.</p>", "ctxOp": 0.06}, {"id": "palate", "name": "Soft Palate Muscles", "big": true, "ids": [3, 11, 4, 12], "explode": "radial", "dist": 8, "view": "post", "zoomOut": 1.5, "ctx": [2, 10, 102], "ctxMap": {"102": 0.35, "2": 0.15, "10": 0.15}, "note": "<p><b>Tensor veli palatini</b> is a thin sheet lateral to the medial pterygoid plate. It turns around the hamulus into the palatine aponeurosis and opens the eustachian tube (V3). <b>Levator veli palatini</b> (light green) lies medial to it, against the pharyngeal wall, and elevates the palate (vagus). The levator sits <i>inside</i> the pharyngobasilar fascia (through the sinus of Morgagni with the eustachian tube); the tensor sits outside it.</p>", "ctxOp": 0.06}, {"id": "styloid", "name": "Styloid Muscles", "big": true, "ids": [5, 13, 6, 14, 7, 15, 8, 16, 52, 53, 28, 29], "explode": "radial", "dist": 8, "view": "post", "zoomOut": 1.4, "ctx": [2, 10, 30, 31, 54], "ctxMap": {"2": 0.12, "10": 0.12, "30": 0.5, "31": 0.5, "54": 0.5}, "note": "<p>Each styloid muscle has a different nerve. <b>Styloglossus</b> runs into the tongue (XII). <b>Stylopharyngeus</b> runs into the pharynx; it is the only muscle of IX. <b>Stylohyoid</b> runs with the <b>posterior belly of the digastric</b> to the hyoid (VII).</p><p>The faint <b>internal carotid</b> shows the classic relationship: it stays medial and deep to the styloid apparatus. The stylohyoid and posterior digastric run down to the (inferred) <b>hyoid</b>, shown faintly.</p>", "ctxOp": 0.06}, {"id": "vessels", "name": "Carotids, Jugulars & Vertebrals", "big": true, "ids": [30, 31, 34, 35, 36, 37], "explode": "radial", "dist": 6, "view": "ant", "zoomOut": 1.3, "ctx": [5, 13, 6, 14, 7, 15, 8, 16, 23, 21, 22], "ctxMap": {"5": 0.15, "13": 0.15, "6": 0.15, "14": 0.15, "7": 0.15, "15": 0.15, "8": 0.15, "16": 0.15, "23": 0.15, "21": 0.15, "22": 0.15}, "note": "<p>Flow voids tracked slice by slice from C2\u2013C3 up to the skull base. The <b>internal carotid</b> rises medially to the carotid canal. The <b>internal jugular vein</b> is posterolateral and ends at the jugular bulb. The <b>vertebral arteries</b> are shown only up to C2. Above that they turn horizontally around C1, which slice tracking cannot follow.</p><p>Tracking stops where the lumen enters bone, so the petrous carotid and sigmoid sinus are not included.</p>", "ctxOp": 0.06}, {"id": "fascia", "name": "Fascial Planes", "big": true, "ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33, 30, 31, 34, 35, 36, 37], "view": "inf", "zoomOut": 1.15, "ctx": [40, 41, 42, 43, 44, 45, 46, 47, 102], "ctxMap": {"40": 0.28, "41": 0.28, "42": 0.28, "43": 0.28, "44": 0.28, "45": 0.28, "46": 0.28, "47": 0.28, "102": 0.3}, "note": "<p>Inferred fascial surfaces, drawn translucent:</p><p><b>Masticator space</b>: the superficial layer of deep cervical fascia splits around the masseter, the pterygoids, the ramus and the lower temporalis. <b>Tensor-vascular-styloid fascia</b>: a sheet from the tensor veli palatini (and below it the medial pterygoid) back to the styloid muscles. It divides the prestyloid parapharyngeal space from the poststyloid (carotid) space. <b>Carotid sheath</b>: around the ICA and IJV. <b>Buccopharyngeal fascia</b>: on the outer surface of the constrictors. <b>Prevertebral fascia</b>: over the longus muscles. The <b>retropharyngeal space</b> is the gap between the pink and green layers.</p><p>These surfaces are constructed geometrically from the segmented structures and smoothed into closed manifolds. Fascia itself is not resolvable on this MRI.</p>", "ctxOp": 0.06}, {"id": "pps", "name": "Parapharyngeal Space", "big": true, "ids": [1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 23, 30, 31, 34, 35], "explode": "radial", "dist": 5, "view": "inf", "zoomOut": 1.35, "ctx": [42, 43, 44, 45, 40, 41, 102], "ctxMap": {"42": 0.45, "43": 0.45, "44": 0.3, "45": 0.3, "40": 0.15, "41": 0.15, "102": 0.35}, "note": "<p>Seen from below. The prestyloid parapharyngeal fat sits between the pharynx (constrictors, levator) medially, the masticator space (tensor, medial pterygoid) laterally, and the <b>tensor-vascular-styloid fascia</b> behind. Behind that sheet lies the poststyloid compartment, the <b>carotid space</b> (blue sheath around the ICA and IJV).</p><p>Masses displace this fat in characteristic directions. A deep-lobe parotid mass pushes it medially, a masticator mass posteromedially, and a carotid-space mass anteriorly, lifting the styloid muscles forward.</p>", "ctxOp": 0.06}, {"id": "retro", "name": "Retropharyngeal & Prevertebral", "big": true, "ids": [23, 21, 22, 4, 12, 38, 39], "explode": "radial", "dist": 6, "view": "latL", "zoomOut": 1.6, "ctx": [46, 47, 102], "ctxMap": {"46": 0.45, "47": 0.4, "102": 0.35}, "note": "<p>Behind the pharynx: the <b>constrictors</b> (orange, approximate) are wrapped by the <b>buccopharyngeal fascia</b>. The <b>longus capitis/colli</b> lie on the vertebrae under the <b>prevertebral fascia</b>. The thin fat between the two fascial layers is the <b>retropharyngeal space</b>; the danger space lies within it, between the alar and prevertebral layers, which are not separated here.</p><p>The constrictor is approximate. It is the muscle layer of the pharyngeal wall, kept deep to the mucosa and tonsillar tissue and in front of the longus muscles. It runs from its dome under the skull base, behind the nasopharynx, down to the bottom of the scan. The longus muscles now run the same length, tracked slice by slice down the front of the cervical spine.</p>", "ctxOp": 0.06}];
+const SECTIONS = [{"id": "overview", "name": "Overview", "ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33, 30, 31, 34, 35, 36, 37, 50, 51, 68, 69, 52, 53, 54], "view": "ant", "zoomOut": 1.15, "ctx": [102], "note": "<p>Deep face and upper suprahyoid neck on a post-contrast 3D T1 SPACE MRI (1.5 T, 0.45 mm). The model includes the muscles of mastication, the palatal and styloid muscles, the posterior digastric, the prevertebral longus, the pharyngeal constrictors, the carotid, jugular and vertebral vessels, and the inferred fascial planes. Tick <b>Show fascial planes</b> to add the fascia.</p><p><b>What is traced vs derived.</b> The left pterygoids, palatal, styloid and digastric muscles are Matt B's Visage segmentation. The <b>right</b> side of those eight was mirrored across the midline, warped to the right-side anatomy (deformable registration, NCC 0.58\u21920.80) and refined to the right side's own MR signal within \u00b11.35 mm. It is unverified. The mandible, masseters, temporalis, longus, constrictors and vessels were segmented automatically; the styloid processes are models fitted through Matt's styloid-muscle origins from the MR (seeded watershed and flow-void tracking). The fascial planes are inferred surfaces between those structures. Their side labels in the parts list say which is which.</p>", "ctxOp": 0.06}, {"id": "skull", "name": "Skull, Maxilla, Orbits & Tongue", "big": true, "ids": [55, 63, 64, 65, 66, 56, 67, 50, 51, 68, 69, 57, 58, 61, 62, 60, 54], "explode": "radial", "dist": 8, "view": "latL", "zoomOut": 1.1, "ctx": [], "note": "<p>The <b>skull</b> was traced from the dark inner and outer tables, with the bright marrow (diplo\u00eb) counted as bone: in each slice, rays run out from the brain to the scalp fat, and the outer table and the inner edge of the diplo\u00eb are found along each ray, then smoothed over the whole vault. The scan stops below the vertex, so the top of the vault is <b>inferred</b>: the scalp surface is extended up to its apex (from how its cross-section shrinks over the top slices), and the skull is drawn as a shell inside it at the scalp and bone thickness measured just below. The orbital roofs and the floors of the anterior and middle cranial fossae are filled between the brain and the orbital and masticator contents. The <b>skull base</b> is the dark cortical floor under the brain, with enclosed marrow and air cells filled in. The <b>maxilla</b> includes the upper teeth (black on T1; the crowns are traced tooth by tooth from the dark enamel), the alveolar ridge and the hard palate, which sits above the tongue dorsum and oral air. The <b>globes</b> are the vitreous plus sclera. The <b>orbital fat</b> fills the cone from behind the globe to the orbital apex; the optic nerve and extraocular muscles run through it as channels. The <b>maxilla</b> and the <b>skull &amp; other facial bones</b> have their own checkboxes under Display (showing the skull also shows the maxilla); the <b>skin surface</b> has one too, and its opacity follows the Context slider.</p><p>The <b>midface</b> (maxillary sinus walls, zygomas, nasal bones, ethmoid, vomer and conchae) and the lower <b>occipital, temporal and sphenoid</b> bone were guided by a template: the bone segmentation from the adult sinus CT playground was fitted to this MR (rotation, translation and per-axis scale, matched on the mandible, maxilla and skull), then trimmed to tissue that looks like bone here (not air, brain, orbit, muscle or tongue) and smoothed. Thin walls are approximate. The <b>tongue</b> is the intrinsic and extrinsic muscle mass above the mylohyoid sling, inside the dental arches and in front of the oropharyngeal airway.</p><p>The skull base and orbital walls on T1 are approximate: thin cortex, air cells and CSF are all dark, so the foramina and fine walls are not reliable here.</p>", "ctxOp": 0.06}, {"id": "salivary", "name": "Salivary Glands & Ducts", "big": true, "ids": [70, 71, 72, 73, 74, 75, 76, 77, 78, 79], "explode": "radial", "dist": 6, "view": "latR", "zoomOut": 1.25, "ctx": [50, 51, 68, 69, 17, 18, 26, 27, 32, 33, 60, 54], "ctxMap": {"50": 0.35, "51": 0.35, "68": 0.35, "69": 0.35, "17": 0.2, "18": 0.2, "26": 0.3, "27": 0.3, "32": 0.25, "33": 0.25, "60": 0.15, "54": 0.4}, "note": "<p>The three paired major salivary glands and their ducts. Each was built only in tissue that no other structure here already claims.</p><p>The <b>parotid</b> was traced on the MR as the lobulated, intermediate-to-bright tissue behind the ramus and over the masseter, under the skin and its thin fat. It runs from just below the zygomatic arch and ear canal down to a tail just below the angle. Its <b>anterior (facial) process</b> lies on the outer surface of the masseter and reaches about halfway along it. Its deep lobe passes medial to the ramus, through the stylomandibular tunnel toward the parapharyngeal fat. The retromandibular vein and facial nerve run through it but are not separated here. The two sides were averaged across the midline. The <b>parotid (Stensen) duct</b> leaves the front of the anterior process about 1.5 cm below the arch. It runs forward across the masseter, turns medially just in front of the masseter's anterior border through the buccal fat, and ends where it pierces the <b>buccinator</b> opposite the upper second molar.</p><p>The <b>submandibular gland</b>'s main (superficial) part lies in the submandibular triangle, below and lateral to the mylohyoid, and sits on the muscle's free posterior edge. On this scan the gland is similar in signal to fat and lies fairly medially, against the mylohyoid. Only its upper part is in the scan; the rest is <b>inferred</b> as a smooth continuation below the field of view, like the hyoid and floor of mouth. Its <b>deep process</b> hooks around the free posterior edge and runs about 2.5 cm forward over the upper surface of the mylohyoid into the sublingual space. The <b>submandibular (Wharton) duct</b> leaves the front of the deep process and runs forward above the mylohyoid, medial to the sublingual gland, to the sublingual caruncle beside the frenulum.</p><p>The <b>sublingual gland</b> lies above the mylohyoid against the sublingual fossa of the mandible. Here it is only the thin layer of tissue left between the mandible and the tongue segmentation, so it is thinner than the real gland.</p><p>No other structure gives up voxels in the slice labels. Where the deep process and ducts pass between structures that touch on this scan (mylohyoid, tongue, fascia), their 3D surfaces are allowed to cross those neighbours so that they stay continuous.</p><p>The glands and ducts of the floor of mouth move with the mylohyoid when the jaw moves; the parotid duct moves with the masseter.</p>", "ctxOp": 0.06}, {"id": "bones", "name": "Mandible & Styloids", "big": true, "ids": [50, 51, 68, 69, 52, 53, 54], "explode": "radial", "dist": 6, "view": "latL", "zoomOut": 1.3, "ctx": [5, 13, 6, 14, 7, 15, 17, 18, 19, 20, 2, 10, 1, 9], "ctxMap": {"5": 0.18, "13": 0.18, "6": 0.18, "14": 0.18, "7": 0.18, "15": 0.18, "17": 0.1, "18": 0.1, "19": 0.1, "20": 0.1, "2": 0.1, "10": 0.1, "1": 0.1, "9": 0.1}, "note": "<p>The <b>mandible</b> (automatic, from this MR): the condyles sit in the glenoid fossae, the coronoid processes run up under the temporalis, and the ramus lies between masseter and medial pterygoid, then into the body. On T1 the cortex is dark and the fatty marrow bright. It includes the lower teeth (black on T1), cut at the occlusal plane. The body and symphysis were traced on cross-sections perpendicular to the dental arch, following the outer edge of the dark cortex. The ramus was traced on axial slices and the condyles from their enclosed marrow. The two halves are split on the mandible's own plane of symmetry.</p><p>The <b>styloid processes</b> are <i>models</i>, not segmentations. Each is a tapered rod fitted through the origins of Matt B's three styloid muscles (stylopharyngeus, stylohyoid, styloglossus) and extended up to the skull base. The process itself is too thin to resolve from the neighbouring flow voids on this scan. Faint muscles are shown for their attachments.</p><p>The <b>skull base</b> is not included. On T1, the basal cisterns and dural sinuses are as dark as cortical bone, so an MR-derived skull base was not accurate enough to show. It is best done from CT.</p>", "ctxOp": 0.06}, {"id": "fom", "name": "Floor of Mouth & Hyoid", "big": true, "ids": [24, 25, 26, 27, 28, 29, 54, 50, 51, 7, 15, 8, 16], "explode": "radial", "dist": 6, "view": "inf", "zoomOut": 1.3, "ctx": [102], "ctxMap": {"50": 0.45, "51": 0.45, "102": 0.35}, "note": "<p>This scan ends just below the mandible, so these structures are <b>inferred</b> from the anatomy around them, not segmented. They are built symmetrically about the mandible's plane of symmetry. The <b>hyoid</b> sits where the two stylohyoids, extended along their own course, insert at the junction of the body and greater horns. It has a curved body, tapering greater horns and small lesser horns. Each <b>posterior digastric</b> is continued to its intermediate tendon, which loops past the hyoid there. The <b>anterior belly</b> then runs forward to the digastric fossa beside the chin.</p><p>The <b>mylohyoid</b> sheets run from the mylohyoid line on the inner surface of the mandible (located from the mandible itself) to the midline raphe and the hyoid body, forming the sling of the floor of the mouth.</p>", "ctxOp": 0.06}, {"id": "jaw", "name": "Jaw Motion", "big": true, "ids": [50, 51, 68, 69, 63, 64, 67, 17, 18, 19, 20, 1, 9, 2, 10, 24, 25, 26, 27, 54, 28, 29, 32, 33, 38, 39, 23, 56, 60], "view": "latL", "zoomOut": 1.35, "ctx": [102], "note": "<p>Use the <b>Jaw</b> sliders under Display. <b>Opening</b> hinges the mandible about the axis through both condyles for the first third, then adds forward and downward translation as the condyles glide onto the articular eminences. <b>Protrusion</b> slides the jaw forward. <b>Lateral</b> rotates it about the working-side condyle while the other condyle swings forward and medially, as in a chewing stroke.</p><p>The muscles stretch with the jaw. Each vertex moves by a weight from 0 at its fixed end to 1 at its mandibular insertion. This is a teaching approximation of muscle lengthening, not a biomechanical simulation. Watch the lateral pterygoids pull the condyles forward and the temporalis and masseter lengthen on opening.</p><p>In the floor of the mouth, the <b>anterior digastrics</b> stay straight and shorten (and thicken) between the hyoid and the chin. The <b>mylohyoid</b> sling flattens as the chin swings toward the hyoid. The <b>pterygomandibular raphe</b> stretches between the hamulus and the mandible, and the <b>buccinator</b> and the lower <b>superior constrictor</b> broaden craniocaudally with it, since their parts nearer the mandible follow it. Late in opening the <b>hyoid</b> drops a few millimetres and moves back, as it does when the infrahyoid muscles hold it during wide opening.</p>", "ctxOp": 0.06}, {"id": "buccinator", "name": "Buccinator & Pterygomandibular Raphe", "big": true, "ids": [32, 33, 38, 39, 23], "view": "latL", "zoomOut": 1.4, "ctx": [50, 51, 10, 2, 102], "ctxMap": {"50": 0.3, "51": 0.3, "10": 0.15, "2": 0.15, "102": 0.3}, "note": "<p>The <b>buccinator</b> is a thin sheet in the cheek, lateral to the teeth and medial to the buccal fat pad. It was traced on the MR as the dark muscle line between the bright submucosa and the buccal fat, then smoothed into a sheet. Posteriorly it curves medially behind the last molars to the <b>pterygomandibular raphe</b>. The raphe runs from the pterygoid hamulus down to the mandible just behind the third molar.</p><p>The <b>superior constrictor</b> arises from the other side of the same raphe and sweeps back along the lateral pharyngeal wall, medial to the medial pterygoid, to the posterior pharyngeal wall. The buccinator and superior constrictor together form one continuous buccopharyngeal muscle sheet, interrupted only by the raphe. The raphe is a model drawn between the hamulus and the retromolar mandible, because a tendinous band this thin cannot be resolved here.</p>", "ctxOp": 0.06}, {"id": "mastication", "name": "Muscles of Mastication", "big": true, "ids": [1, 9, 2, 10, 17, 18, 19, 20], "ctx": [50, 51], "ctxMap": {"50": 0.55, "51": 0.55}, "explode": "radial", "dist": 12, "view": "latL", "zoomOut": 1.25, "note": "<p>All four muscles of mastication (V3). The <b>temporalis</b> fans from the temporal fossa, passes deep to the zygomatic arch and inserts on the coronoid process. The <b>masseter</b> runs from the arch to the lateral ramus and angle. The <b>medial pterygoid</b> mirrors the masseter on the inner face of the ramus, completing the sling around the angle. The <b>lateral pterygoid</b> runs nearly horizontally back to the condyle and disc.</p><p>Drag <b>Explode</b> to separate them. The masseter and temporalis are automatic segmentations, split at the zygomatic arch and the coronoid/ramus.</p>", "ctxOp": 0.06}, {"id": "palate", "name": "Soft Palate Muscles", "big": true, "ids": [3, 11, 4, 12], "explode": "radial", "dist": 8, "view": "post", "zoomOut": 1.5, "ctx": [2, 10, 102], "ctxMap": {"102": 0.35, "2": 0.15, "10": 0.15}, "note": "<p><b>Tensor veli palatini</b> is a thin sheet lateral to the medial pterygoid plate. It turns around the hamulus into the palatine aponeurosis and opens the eustachian tube (V3). <b>Levator veli palatini</b> (light green) lies medial to it, against the pharyngeal wall, and elevates the palate (vagus). The levator sits <i>inside</i> the pharyngobasilar fascia (through the sinus of Morgagni with the eustachian tube); the tensor sits outside it.</p>", "ctxOp": 0.06}, {"id": "styloid", "name": "Styloid Muscles", "big": true, "ids": [5, 13, 6, 14, 7, 15, 8, 16, 52, 53, 28, 29], "explode": "radial", "dist": 8, "view": "post", "zoomOut": 1.4, "ctx": [2, 10, 30, 31, 54], "ctxMap": {"2": 0.12, "10": 0.12, "30": 0.5, "31": 0.5, "54": 0.5}, "note": "<p>Each styloid muscle has a different nerve. <b>Styloglossus</b> runs into the tongue (XII). <b>Stylopharyngeus</b> runs into the pharynx; it is the only muscle of IX. <b>Stylohyoid</b> runs with the <b>posterior belly of the digastric</b> to the hyoid (VII).</p><p>The faint <b>internal carotid</b> shows the classic relationship: it stays medial and deep to the styloid apparatus. The stylohyoid and posterior digastric run down to the (inferred) <b>hyoid</b>, shown faintly.</p>", "ctxOp": 0.06}, {"id": "vessels", "name": "Carotids, Jugulars & Vertebrals", "big": true, "ids": [30, 31, 34, 35, 36, 37], "explode": "radial", "dist": 6, "view": "ant", "zoomOut": 1.3, "ctx": [5, 13, 6, 14, 7, 15, 8, 16, 23, 21, 22], "ctxMap": {"5": 0.15, "13": 0.15, "6": 0.15, "14": 0.15, "7": 0.15, "15": 0.15, "8": 0.15, "16": 0.15, "23": 0.15, "21": 0.15, "22": 0.15}, "note": "<p>Flow voids tracked slice by slice from C2\u2013C3 up to the skull base. The <b>internal carotid</b> rises medially to the carotid canal. The <b>internal jugular vein</b> is posterolateral and ends at the jugular bulb. The <b>vertebral arteries</b> are shown only up to C2. Above that they turn horizontally around C1, which slice tracking cannot follow.</p><p>Tracking stops where the lumen enters bone, so the petrous carotid and sigmoid sinus are not included.</p>", "ctxOp": 0.06}, {"id": "fascia", "name": "Fascial Planes", "big": true, "ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33, 30, 31, 34, 35, 36, 37], "view": "inf", "zoomOut": 1.15, "ctx": [40, 41, 42, 43, 44, 45, 46, 47, 102], "ctxMap": {"40": 0.28, "41": 0.28, "42": 0.28, "43": 0.28, "44": 0.28, "45": 0.28, "46": 0.28, "47": 0.28, "102": 0.3}, "note": "<p>Inferred fascial surfaces, drawn translucent:</p><p><b>Masticator space</b>: the superficial layer of deep cervical fascia splits around the masseter, the pterygoids, the ramus and the lower temporalis. <b>Tensor-vascular-styloid fascia</b>: a sheet from the tensor veli palatini (and below it the medial pterygoid) back to the styloid muscles. It divides the prestyloid parapharyngeal space from the poststyloid (carotid) space. <b>Carotid sheath</b>: around the ICA and IJV. <b>Buccopharyngeal fascia</b>: on the outer surface of the constrictors. <b>Prevertebral fascia</b>: over the longus muscles. The <b>retropharyngeal space</b> is the gap between the pink and green layers.</p><p>These surfaces are constructed geometrically from the segmented structures and smoothed into closed manifolds. Fascia itself is not resolvable on this MRI.</p>", "ctxOp": 0.06}, {"id": "pps", "name": "Parapharyngeal Space", "big": true, "ids": [1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 23, 30, 31, 34, 35], "explode": "radial", "dist": 5, "view": "inf", "zoomOut": 1.35, "ctx": [42, 43, 44, 45, 40, 41, 102], "ctxMap": {"42": 0.45, "43": 0.45, "44": 0.3, "45": 0.3, "40": 0.15, "41": 0.15, "102": 0.35}, "note": "<p>Seen from below. The prestyloid parapharyngeal fat sits between the pharynx (constrictors, levator) medially, the masticator space (tensor, medial pterygoid) laterally, and the <b>tensor-vascular-styloid fascia</b> behind. Behind that sheet lies the poststyloid compartment, the <b>carotid space</b> (blue sheath around the ICA and IJV).</p><p>Masses displace this fat in characteristic directions. A deep-lobe parotid mass pushes it medially, a masticator mass posteromedially, and a carotid-space mass anteriorly, lifting the styloid muscles forward.</p>", "ctxOp": 0.06}, {"id": "retro", "name": "Retropharyngeal & Prevertebral", "big": true, "ids": [23, 21, 22, 4, 12, 38, 39], "explode": "radial", "dist": 6, "view": "latL", "zoomOut": 1.6, "ctx": [46, 47, 102], "ctxMap": {"46": 0.45, "47": 0.4, "102": 0.35}, "note": "<p>Behind the pharynx: the <b>constrictors</b> (orange, approximate) are wrapped by the <b>buccopharyngeal fascia</b>. The <b>longus capitis/colli</b> lie on the vertebrae under the <b>prevertebral fascia</b>. The thin fat between the two fascial layers is the <b>retropharyngeal space</b>; the danger space lies within it, between the alar and prevertebral layers, which are not separated here.</p><p>The constrictor is approximate. It is the muscle layer of the pharyngeal wall, kept deep to the mucosa and tonsillar tissue and in front of the longus muscles. It runs from its dome under the skull base, behind the nasopharynx, down to the bottom of the scan. The longus muscles now run the same length, tracked slice by slice down the front of the cervical spine.</p>", "ctxOp": 0.06}, {"id": "spaces", "name": "RP, Danger & Prevertebral Spaces \u00b7 diagram", "big": true, "ids": [23, 21, 22], "view": "latL", "zoomOut": 1.6, "ctx": [46, 47, 102], "ctxMap": {"46": 0.45, "47": 0.4, "102": 0.35}, "note": "<p>A <b>schematic</b> rather than a segmentation, because these are potential spaces that you only see on imaging when something fills them.</p><p>The sagittal diagram runs from the skull base to the diaphragm, with anterior to the left. The axial diagram shows the level of the blue line; drag the line to move it. <b>Anatomy</b> lets you hover each space and fascia. <b>Swallowing</b> shows the gliding planes at work. The infection scenarios show how pus fills one compartment and where the fascial boundaries hold it or let it through.</p><p>The MPRs on the right still show the real scan. The prevertebral fascia and longus muscles there are the same structures as in the diagram.</p>", "ctxOp": 0.06}];
 const BONE_OF = id => { const b = LAB[id].bone; return b === 'Ossicles' ? 'Temporal' : b; };
 const DISTINCT = {1:'#d94a4a',2:'#e9d24a',3:'#d39a3c',4:'#6f8cff',5:'#b05cff',6:'#69d65a',7:'#3fd8bd',8:'#8a5bd6',9:'#f0f08a',10:'#4f7ad8',11:'#3df2a0',12:'#2bc48a',
   13:'#7fd3ff',14:'#3aa0e8',15:'#a8e0ff',16:'#1f6fb8',17:'#ff7ad9',18:'#ffd27a',19:'#7affd2',20:'#6fe06f',21:'#b6f26a',22:'#2fb85a',23:'#e0f05a',24:'#1f8f6a',25:'#5a8cff',26:'#ff5a4a',27:'#f2d43c',28:'#4fd88a',29:'#c9dc3c',30:'#2bb08a',31:'#c8eeff',32:'#62b6f0'};
 const PROCTOR = {25:'#4f7dff',26:'#ff4a3d',27:'#f2d43c'};
-let cmode = 'visage';
+let cmode = 'tint';
 function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
 function rgbOf(id){
   if (LAB[id].ctxBone) return [228,222,208];
@@ -220,6 +240,7 @@ function rgbOf(id){
   if (LAB[id].contra) return [222,213,194];
   if (!DISTINCT[id] && cmode==='distinct') return LAB[id].color.slice();
   if (cmode==='distinct') return hex(DISTINCT[id]);
+  if ((cmode==='tint' || cmode==='nerve') && NERVE[id]){ const r = LAB[id].color, g = NERVE[id], t = cmode==='nerve' ? 1 : 0.5; return r.map((v,i) => Math.round(v*(1-t) + g[i]*t)); }
   if (cmode==='bone') return [231,220,198];
   if (cmode==='proctor' && PROCTOR[id]) return hex(PROCTOR[id]);
   return LAB[id].color.slice();
@@ -234,18 +255,30 @@ if (!gl) document.getElementById('ltxt').textContent = 'WebGL2 is not available 
 function sh(type, src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
 function prog(vs, fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,vs));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p;}
 const VS = `#version 300 es
-layout(location=0) in vec3 pos; layout(location=1) in vec3 nrm; layout(location=2) in float wgt; uniform mat3 aR; uniform vec3 aT; uniform mat3 bR; uniform vec3 bT; uniform mat3 cR; uniform vec3 cT; uniform highp sampler3D uArch; uniform float archOn; uniform vec3 archO; uniform vec3 archN; uniform float archSt; uniform float archSc; uniform vec3 archC; float archF(vec3 p){ vec3 g = vec3((p.x + archC.x)/0.4495, (-p.z + archC.y)/0.4495, 431. - (p.y + archC.z)/0.449); vec3 t = ((g - archO)/archSt + 0.5)/archN; if (any(lessThan(t, vec3(0.))) || any(greaterThan(t, vec3(1.)))) return 99.; return (texture(uArch, t).r*255. - 128.)/archSc; }
+layout(location=0) in vec3 pos; layout(location=1) in vec3 nrm; layout(location=2) in float wgt; out vec3 vL; uniform mat3 aR; uniform vec3 aT; uniform mat3 bR; uniform vec3 bT; uniform mat3 cR; uniform vec3 cT; uniform highp sampler3D uArch; uniform float archOn; uniform vec3 archO; uniform vec3 archN; uniform float archSt; uniform float archSc; uniform vec3 archC; float archF(vec3 p){ vec3 g = vec3((p.x + archC.x)/0.4495, (-p.z + archC.y)/0.4495, 431. - (p.y + archC.z)/0.449); vec3 t = ((g - archO)/archSt + 0.5)/archN; if (any(lessThan(t, vec3(0.))) || any(greaterThan(t, vec3(1.)))) return 99.; return (texture(uArch, t).r*255. - 128.)/archSc; }
 uniform mat4 vp; uniform mat4 view; uniform vec3 off; uniform float scl; uniform vec3 ctr; uniform mat3 rot; uniform vec3 piv;
 out vec3 vN; out vec3 vV; out vec3 vP;
-void main(){ float w = wgt; mat3 BR = bR; vec3 BT = bT; if (w > 1.5){ w -= 2.; BR = cR; BT = cT; } vec3 ps = mix(aR*pos + aT, BR*pos + BT, w); vec3 ns = normalize(mix(aR*nrm, BR*nrm, w)); if (archOn > 0.5){ vec3 d = ps - pos; float f0 = archF(pos); if (f0 > 0.3 && f0 < 90. && dot(d,d) > 0.0025){ float tp = 0.; bool hit = false; for (int k = 1; k <= 20; k++){ float t = float(k)/20.; if (archF(pos + t*d) < 0.3){ hit = true; break; } tp = t; } if (hit){ vec3 q = pos + tp*d; float e = 0.6; vec3 gr = vec3(archF(q+vec3(e,0.,0.))-archF(q-vec3(e,0.,0.)), archF(q+vec3(0.,e,0.))-archF(q-vec3(0.,e,0.)), archF(q+vec3(0.,0.,e))-archF(q-vec3(0.,0.,e))); vec3 n = length(gr) > 1e-5 ? normalize(gr) : vec3(0.); vec3 r = (1. - tp)*d; r -= min(dot(r,n),0.)*n; ps = q + r; for (int k = 0; k < 10; k++){ float f = archF(ps); if (f >= 0.3) break; ps += n*max(0.3 - f, 0.15); } } } } vP = ps; vec3 p = rot*((ps - ctr)*scl + ctr - piv) + piv + off; vec4 e = view*vec4(p,1.); vV = -e.xyz; vN = mat3(view)*(rot*ns); gl_Position = vp*vec4(p,1.); }`;
+void main(){ vL = pos; float w = wgt; mat3 BR = bR; vec3 BT = bT; if (w > 1.5){ w -= 2.; BR = cR; BT = cT; } vec3 ps = mix(aR*pos + aT, BR*pos + BT, w); vec3 ns = normalize(mix(aR*nrm, BR*nrm, w)); if (archOn > 0.5){ vec3 d = ps - pos; float f0 = archF(pos); if (f0 > 0.3 && f0 < 90. && dot(d,d) > 0.0025){ float tp = 0.; bool hit = false; for (int k = 1; k <= 20; k++){ float t = float(k)/20.; if (archF(pos + t*d) < 0.3){ hit = true; break; } tp = t; } if (hit){ vec3 q = pos + tp*d; float e = 0.6; vec3 gr = vec3(archF(q+vec3(e,0.,0.))-archF(q-vec3(e,0.,0.)), archF(q+vec3(0.,e,0.))-archF(q-vec3(0.,e,0.)), archF(q+vec3(0.,0.,e))-archF(q-vec3(0.,0.,e))); vec3 n = length(gr) > 1e-5 ? normalize(gr) : vec3(0.); vec3 r = (1. - tp)*d; r -= min(dot(r,n),0.)*n; ps = q + r; for (int k = 0; k < 10; k++){ float f = archF(ps); if (f >= 0.3) break; ps += n*max(0.3 - f, 0.15); } } } } vP = ps; vec3 p = rot*((ps - ctr)*scl + ctr - piv) + piv + off; vec4 e = view*vec4(p,1.); vV = -e.xyz; vN = mat3(view)*(rot*ns); gl_Position = vp*vec4(p,1.); }`;
 const FS = `#version 300 es
-precision highp float; in vec3 vN; in vec3 vV; uniform vec3 col; uniform float op; uniform float emi; out vec4 o;
+precision highp float; in vec3 vN; in vec3 vV; uniform vec3 col; uniform float op; uniform float emi; out vec4 o; in vec3 vL; uniform float uGl; uniform vec3 uGc; uniform float uGr; uniform vec3 uGd; uniform float uGk;
+vec3 globeCol(out float spec){ vec3 u = normalize(vL - uGc); float ca = clamp(dot(u, uGd), -1., 1.), a = acos(ca);
+  vec3 e1 = normalize(cross(uGd, abs(uGd.y) < .9 ? vec3(0.,1.,0.) : vec3(1.,0.,0.))), e2 = cross(uGd, e1);
+  float ph = atan(dot(u, e2), dot(u, e1)); float aI = asin(6.0/uGr), aP = asin(clamp(2.6*uGk/uGr, 0., .9)); spec = 0.;
+  if (a > aI*1.03){ vec3 s = vec3(.95,.93,.88); float v = .5+.5*sin(ph*23.+sin(ph*7.)*2.)*sin(a*40.); s = mix(s, vec3(.93,.80,.78), smoothstep(.85,1.,v)*smoothstep(aI*1.4, 1.6, a)*.35); return s; }
+  spec = 1.; if (a < aP) return vec3(.02);
+  float r = (a - aP)/(aI - aP);
+  vec3 c = mix(vec3(.48,.36,.14), vec3(.37,.56,.23), smoothstep(.15,.4,r)); c = mix(c, vec3(.17,.35,.18), smoothstep(.55,.95,r));
+  float st = .5+.5*sin(ph*61. + sin(ph*9.)*3. + r*4.); c *= .72 + .45*st;
+  float cr = sin(ph*11.+1.3)*sin(r*9.); c *= 1. - .35*smoothstep(.6,.95,cr)*step(.3,r)*step(r,.75);
+  c = mix(c, vec3(.80,.66,.35), smoothstep(.06,0.,abs(r-.28))*.6);
+  c = mix(c, vec3(.06,.09,.06), smoothstep(.86,1.02,r));
+  return c; }
 uniform vec3 clipN; uniform vec3 clipO; uniform vec2 clipR; uniform float clipOn; in vec3 vP; uniform vec3 cutN; uniform vec3 cutO; uniform float cutOn;
 void main(){ if (clipOn > .5){ float f = dot(vP - clipO, clipN); if (f > clipR.y || f < clipR.x) discard; } if (cutOn > .5 && dot(vP - cutO, cutN) > 0.) discard; vec3 n = normalize(vN); if(!gl_FrontFacing) n = -n; vec3 v = normalize(vV);
   float d = max(dot(n, v), 0.); float hemi = 0.5 + 0.5*n.y;
-  vec3 c = col*(0.20 + 0.18*hemi + 0.72*d) + vec3(0.22)*pow(max(dot(reflect(-v,n),v),0.),24.)*0.5 + col*emi;
+  vec3 cb = col; float gsp = 0.; if (uGl > .5) cb = globeCol(gsp); vec3 Lg = normalize(vec3(-.45,.6,.66)); vec3 c = cb*(0.20 + 0.18*hemi + 0.72*d) + vec3(0.22)*pow(max(dot(reflect(-v,n),v),0.),24.)*0.5*(1.-uGl) + vec3(.95)*(uGl*.25 + gsp*.75)*pow(max(dot(reflect(-Lg,n),v),0.),160.) + cb*emi;
   float rim = pow(1.-d, 3.)*0.18; c += vec3(rim);
-  o = vec4(pow(c, vec3(0.95)), op); }`;
+  float aO = op; if (op < .999){ float fr = pow(1. - d, 2.2); float ob = 1. - pow(1. - op, 2.6); aO = clamp(ob*(.7 + 1.25*fr), 0., 1.); c = mix(c, c*(.82 + .35*hemi), .5); } o = vec4(pow(c, vec3(0.95)), aO); }`;
 const FS_ID = `#version 300 es
 precision highp float; uniform vec3 col; out vec4 o; uniform vec3 clipN; uniform vec3 clipO; uniform vec2 clipR; uniform float clipOn; in vec3 vP; uniform vec3 cutN; uniform vec3 cutO; uniform float cutOn;
 void main(){ if (clipOn > .5){ float f = dot(vP - clipO, clipN); if (f > clipR.y || f < clipR.x) discard; } if (cutOn > .5 && dot(vP - cutO, cutN) > 0.) discard; o = vec4(col,1.); }`;
@@ -361,6 +394,10 @@ function jawUni(p, id){
     gl.uniform1i(uni(p,'uArch'), 7); gl.uniform3fv(uni(p,'archO'), [AR.o[2], AR.o[1], AR.o[0]]); gl.uniform3fv(uni(p,'archN'), [AR.n[2], AR.n[1], AR.n[0]]);
     gl.uniform1f(uni(p,'archSt'), AR.st); gl.uniform1f(uni(p,'archSc'), AR.sc); gl.uniform3fv(uni(p,'archC'), EXTRA.jaw.C); }
   gl.uniform1f(uni(p,'archOn'), on);
+  const GE = EYES.by[+id];
+  if (GE){ const R = GE.R; gl.uniformMatrix3fv(uni(p,'aR'), false, R); gl.uniform3fv(uni(p,'aT'), GE.T); gl.uniformMatrix3fv(uni(p,'bR'), false, R); gl.uniform3fv(uni(p,'bT'), GE.T); gl.uniformMatrix3fv(uni(p,'cR'), false, R); gl.uniform3fv(uni(p,'cT'), GE.T);
+    gl.uniform1f(uni(p,'uGl'), 1); gl.uniform3fv(uni(p,'uGc'), GE.c); gl.uniform1f(uni(p,'uGr'), GE.r); gl.uniform3fv(uni(p,'uGd'), EYES.rest); gl.uniform1f(uni(p,'uGk'), GE.k); }
+  else gl.uniform1f(uni(p,'uGl'), 0);
 }
 function makeGeom(pos, idx, wts){
   const nv = pos.length/3, nrm = new Float32Array(pos.length);
@@ -423,7 +460,7 @@ function loadHi(id){
   return hiPending[id] ||= (async () => {
     const r = await fetch(`hi_${id}.txt`); if (!r.ok) return;
     const ab = await gunzip(b64(await r.text()));
-    parseMeshes(ab, (i, g) => { meshes[i].hi = g; });
+    parseMeshes(ab, (i, g) => { if (!(window.EDITED && EDITED.has(+i))) meshes[i].hi = g; });
     apply();
   })();
 }
@@ -460,7 +497,9 @@ function drawLabels(){
   const SPL = STU() && section.studio.spin; if (SPL) ASP = (canvas.width/2)/canvas.height;
   const vp = mat4mul(projMat(), viewMat()), W = SPL ? cv.width/2 : cv.width, H = cv.height; ASP = null;
   const proj = p => { const x = vp[0]*p[0]+vp[4]*p[1]+vp[8]*p[2]+vp[12], y = vp[1]*p[0]+vp[5]*p[1]+vp[9]*p[2]+vp[13], w = vp[3]*p[0]+vp[7]*p[1]+vp[11]*p[2]+vp[15]; return w > 0 ? [(x/w*0.5+0.5)*W, (1-(y/w*0.5+0.5))*H] : null; };
-  const items = section.ids.filter(i => meshes[i] && meshes[i].vis && !hidden.has(i)).map(i => ({i, a: proj(V3.add(meshes[i].anchor || meshes[i].cen, meshes[i].off))})).filter(o => o.a);
+  const LBL_EYE = eye(); const _nm = i => LAB[i].name.replace(/ [LR]$/, '');
+  let items = (LABSEL[section.id] || section.ids).filter(i => meshes[i] && meshes[i].vis && !hidden.has(i)).map(i => { const p = V3.add(meshes[i].anchor || meshes[i].cen, meshes[i].off); return {i, a: proj(p), dz: Math.hypot(p[0]-LBL_EYE[0], p[1]-LBL_EYE[1], p[2]-LBL_EYE[2])}; }).filter(o => o.a);
+  { const best = {}; for (const o of items){ const k = _nm(o.i); if (!best[k] || o.dz < best[k].dz) best[k] = o; } items = items.filter(o => best[_nm(o.i)] === o); }
   if (!items.length) return;
   const cx = items.reduce((s, o) => s + o.a[0], 0)/items.length, cy = items.reduce((s, o) => s + o.a[1], 0)/items.length;
   g.font = `500 ${12*dpr}px "IBM Plex Sans", system-ui, sans-serif`; g.textBaseline = 'middle';
@@ -468,7 +507,7 @@ function drawLabels(){
   for (const o of items){
     let dx = o.a[0] - cx, dy = o.a[1] - cy, l = Math.hypot(dx, dy) || 1; dx /= l; dy /= l;
     let tx = o.a[0] + dx*46*dpr, ty = o.a[1] + dy*46*dpr;
-    const txt = LAB[o.i].name, tw = g.measureText(txt).width, h = 16*dpr;
+    const txt = _nm(o.i), tw = g.measureText(txt).width, h = 16*dpr;
     for (let k = 0; k < 12 && placed.some(r => Math.abs(r[1] - ty) < h && Math.abs(r[0] - tx) < (r[2] + tw)/2 + 6*dpr); k++) ty += h*(dy >= 0 ? 1 : -1);
     placed.push([tx, ty, tw]);
     const left = dx < 0, x0 = left ? tx - tw - 6*dpr : tx + 6*dpr;
@@ -534,7 +573,10 @@ function drawScene(){
   if (trans.length){
     const e = eye(); trans.sort((a, b) => V3.len(V3.sub(V3.add(b.cen,b.off), e)) - V3.len(V3.sub(V3.add(a.cen,a.off), e)));
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    for (const m of trans){ const c = rgbOf(m.id); gl.uniform3fv(uni(P_MAIN,'col'), c.map(x => x/255)); gl.uniform1f(uni(P_MAIN,'op'), m.op); gl.uniform1f(uni(P_MAIN,'emi'), isHover(m.id) ? 0.28 : 0); drawMesh(P_MAIN, m); }
+    for (const m of trans){ const c = rgbOf(m.id); gl.uniform3fv(uni(P_MAIN,'col'), c.map(x => x/255)); gl.uniform1f(uni(P_MAIN,'op'), m.op); gl.uniform1f(uni(P_MAIN,'emi'), isHover(m.id) ? 0.28 : 0);
+      // pre-pass: lay down this mesh's own nearest depth so only its front-most surface is blended (no stacked inner shells)
+      gl.colorMask(false, false, false, false); gl.depthMask(true); drawMesh(P_MAIN, m);
+      gl.colorMask(true, true, true, true); gl.depthMask(false); gl.depthFunc(gl.LEQUAL); drawMesh(P_MAIN, m); gl.depthFunc(gl.LESS); }
     gl.depthMask(true);
   }
   if (markerOn && markerGeom){
@@ -912,7 +954,7 @@ function setSection(id){
   document.getElementById('sNote').innerHTML = section.note + (section.flag ? `<div class="flag">${section.flag}</div>` : '');
   document.getElementById('secchip').textContent = section.name.toUpperCase();
   document.getElementById('explodeLbl').textContent = section.id === 'overview' ? 'Explode' : 'Explode parts';
-  cmode = section.cmode || ((cmode === 'proctor' || cmode === 'distinct') ? 'visage' : cmode); document.getElementById('cmode').value = cmode;
+  cmode = section.cmode || ((cmode === 'proctor' || cmode === 'distinct') ? 'tint' : cmode); document.getElementById('cmode').value = cmode;
   explode = 0; document.getElementById('explode').value = 0;
   { let box = document.getElementById('subSliders'); if (!box){ box = document.createElement('div'); box.id = 'subSliders'; box.className = 'ctl'; box.style.margin = '6px 0 12px'; const nt = document.getElementById('sNote'); nt.parentElement.insertBefore(box, nt); }
     box.innerHTML = ''; for (const k in sliderVal) delete sliderVal[k];
@@ -1227,6 +1269,495 @@ function loop(){ requestAnimationFrame(loop); if (STU()) dirty = true; if (dirty
     if (mq.matches){ els.forEach(e => box.appendChild(e)); }
     else { const a = document.getElementById('explodeLbl'); els.forEach(e => a.before(e)); } };
   place(); mq.addEventListener('change', place); })();
+
+/* ---------- globes: after the view sits still they turn to watch you (as in the brain playground) ---------- */
+const EYES = {by:{}, list:[], still:0, looks:0, lastLook:0, stop:false, rest:[0,0,1], lp:null, lq:null};
+const EYE_WAIT = 1600, EYE_TURN = 750;
+const v3n = a => { const l = Math.hypot(a[0],a[1],a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; };
+const v3d = (a,b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function slerpV(a, b, t){ const c = Math.max(-1, Math.min(1, v3d(a,b))), w = Math.acos(c); if (w < 1e-4) return b.slice(); const s = Math.sin(w), p = Math.sin((1-t)*w)/s, q = Math.sin(t*w)/s; return v3n([a[0]*p+b[0]*q, a[1]*p+b[1]*q, a[2]*p+b[2]*q]); }
+function rotBetweenV(a, b){ // column-major mat3 rotating a onto b
+  const v = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], c = v3d(a,b);
+  if (c > 1-1e-7) return [1,0,0,0,1,0,0,0,1];
+  const k = 1/(1+c), M = [ // row-major
+    v[0]*v[0]*k + c,      v[0]*v[1]*k - v[2], v[0]*v[2]*k + v[1],
+    v[1]*v[0]*k + v[2],   v[1]*v[1]*k + c,    v[1]*v[2]*k - v[0],
+    v[2]*v[0]*k - v[1],   v[2]*v[1]*k + v[0], v[2]*v[2]*k + c ];
+  return [M[0],M[3],M[6], M[1],M[4],M[7], M[2],M[5],M[8]]; }
+function eyesInit(){
+  try { EYES.rest = v3n(FHM([0,0,1])); } catch(e){ EYES.rest = [0,0,1]; }
+  for (const id of [57,58]){ const m = meshes[id]; if (!m || !m.lo3) continue;
+    const c = [0,1,2].map(i => (m.lo3[i]+m.hi3[i])/2), r = Math.max(9, [0,1,2].reduce((s,i) => s + (m.hi3[i]-m.lo3[i])/2, 0)/3);
+    const E = {id, c, r, cur:EYES.rest.slice(), from:null, to:null, t0:0, acc:0, k:1, R:[1,0,0,0,1,0,0,0,1], T:[0,0,0]};
+    EYES.by[id] = E; EYES.list.push(E); }
+  EYES.still = performance.now(); }
+function eyeVisible(E){ return !hidden.has(E.id) && (typeof isShown !== 'function' || isShown(E.id)); }
+function camInModel(E){ const m = meshes[E.id], e = eye(), R = m.R || [1,0,0,0,1,0,0,0,1], off = m.off || [0,0,0], piv = m.piv || [0,0,0];
+  const v = [e[0]-off[0]-piv[0], e[1]-off[1]-piv[1], e[2]-off[2]-piv[2]];
+  return [R[0]*v[0]+R[1]*v[1]+R[2]*v[2]+piv[0], R[3]*v[0]+R[4]*v[1]+R[5]*v[2]+piv[1], R[6]*v[0]+R[7]*v[1]+R[8]*v[2]+piv[2]]; }
+function eyesFrame(){
+  if (!EYES.list.length){ if (meshes[57] && meshes[58]) eyesInit(); else return; }
+  const now = performance.now(), rowEl = document.getElementById('ahhRow'), box = document.getElementById('ahh');
+  const atRest = EYES.list.every(E => !E.to && v3d(E.cur, EYES.rest) > .9999);
+  if (EYES.stop && atRest){ EYES.stop = false; if (box) box.checked = false; if (rowEl) rowEl.style.display = 'none'; EYES.looks = 0; EYES.still = now + 3000; }
+  // the view counts as still once the camera has (nearly) stopped
+  const e = eye(), key = cam.q.join(',');
+  if (!EYES.lp){ EYES.lp = e.slice(); EYES.lq = key; }
+  const mv = Math.hypot(e[0]-EYES.lp[0], e[1]-EYES.lp[1], e[2]-EYES.lp[2]), tol = .0015*cam.dist;
+  if (mv > tol || key !== EYES.lq){ EYES.lp = e.slice(); EYES.lq = key; EYES.still = Math.max(EYES.still, now); }
+  let moved = false;
+  for (const E of EYES.list){
+    if (!eyeVisible(E)) continue;
+    if (E.to){ const u = Math.min(1, (now-E.t0)/EYE_TURN), s = u*u*(3-2*u); E.cur = slerpV(E.from, E.to, s); moved = true;
+      if (u >= 1){ if (v3d(E.to, EYES.rest) < .9999){ E.acc = now; if (now-EYES.lastLook > 500){ EYES.lastLook = now; if (++EYES.looks >= 2 && rowEl) rowEl.style.display = ''; } } E.cur = E.to.slice(); E.to = null; } }
+    else { const cm = camInModel(E); let want = v3n([cm[0]-E.c[0], cm[1]-E.c[1], cm[2]-E.c[2]]);
+      if (EYES.stop || v3d(want, EYES.rest) < Math.cos(62*Math.PI/180)) want = EYES.rest.slice();
+      if (Math.acos(Math.max(-1, Math.min(1, v3d(want, E.cur)))) > .03 && (EYES.stop || now-EYES.still >= EYE_WAIT)){ E.from = E.cur.slice(); E.to = want; E.t0 = now; } }
+    E.R = rotBetweenV(EYES.rest, E.cur);
+    const Rc = [E.R[0]*E.c[0]+E.R[3]*E.c[1]+E.R[6]*E.c[2], E.R[1]*E.c[0]+E.R[4]*E.c[1]+E.R[7]*E.c[2], E.R[2]*E.c[0]+E.R[5]*E.c[1]+E.R[8]*E.c[2]];
+    E.T = [E.c[0]-Rc[0], E.c[1]-Rc[1], E.c[2]-Rc[2]];
+    // eye contact: pupils constrict quickly, hold, then slowly relax
+    let k = 1; if (E.acc){ const t = now-E.acc; k = t < 220 ? 1-.42*(t/220) : t < 1300 ? .58 : t < 4300 ? .58+.42*((t-1300)/3000) : 1; if (t >= 4300) E.acc = 0; moved = true; }
+    if (Math.abs(k-E.k) > .002){ E.k = k; moved = true; }
+  }
+  if (moved) dirty = true;
+}
+(function(){ const box = document.getElementById('ahh'); if (box) box.addEventListener('change', e => { EYES.stop = e.target.checked; for (const E of EYES.list) E.acc = 0; dirty = true; }); })();
+const _loop0 = loop; loop = function(){ try { eyesFrame(); } catch(err){} _loop0(); };
+
+(function(){ const s = document.getElementById('cmode'), k = document.getElementById('nerveKey'); if (!s || !k) return; const f = () => { k.style.display = (s.value === 'tint' || s.value === 'nerve') ? '' : 'none'; }; s.addEventListener('change', f); s.value = cmode; f(); })();
+
+/* ===== Diagram: retropharyngeal, danger and prevertebral spaces (schematic) ===== */
+(function(){
+const NS = 'http://www.w3.org/2000/svg';
+const host = document.getElementById('dxPanel'); if (!host) return;
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a)/(b - a))); return t*t*(3 - 2*t); };
+const lerp = (a, b, t) => a + (b - a)*t;
+const COL = {
+  bone:'#e8e1cf', boneLine:'#b9ad8f', disc:'#9fb7c9', longus:'#b4504f', pharynx:'#cf7a78', mucosa:'#e9a29d', lumen:'#141820',
+  rp:'#3d6f9e', danger:'#9a3b4a', prev:'#4b8a5a', fasBP:'#f0c27a', fasAlar:'#ff8a7a', fasPV:'#8fe3a0', sheath:'#6fa8dc', soft:'#2a3038',
+  txt:'#e6e9ee', mute:'#93a0ad'};
+/* ---------- layout & state ---------- */
+host.innerHTML = '';
+const bar = document.createElement('div'); bar.className = 'dxbar'; host.appendChild(bar);
+const wrap = document.createElement('div'); wrap.className = 'dxwrap'; host.appendChild(wrap);
+const cap = document.createElement('div'); cap.className = 'dxcap'; host.appendChild(cap);
+const sag = el('svg', {viewBox:'10 0 430 900', class:'dxsag'}); wrap.appendChild(sag);
+const axw = document.createElement('div'); axw.className = 'dxaxw'; wrap.appendChild(axw);
+const ax = el('svg', {viewBox:'60 70 340 300', class:'dxax'}); axw.appendChild(ax);
+const axCap = document.createElement('div'); axCap.className = 'dxaxcap'; axw.appendChild(axCap);
+const key = document.createElement('div'); key.className = 'dxkey'; axw.appendChild(key);
+const MODES = [
+  ['anat','Anatomy'], ['swallow','Swallowing: gliding planes'], ['rp','Retropharyngeal abscess'], ['danger','…ruptures into the danger space'], ['prev','Prevertebral abscess (discitis)']];
+let mode = 'anat', t = 0, playing = false, axY = 190, hoverC = null, t0 = performance.now(), loopT = 0;
+MODES.forEach(([k, n]) => { const b = document.createElement('button'); b.className = 'tbtn'; b.textContent = n; b.dataset.k = k; b.onclick = () => setMode(k); bar.appendChild(b); });
+const play = document.createElement('button'); play.className = 'tbtn'; play.textContent = '▶'; bar.appendChild(play);
+const scrub = document.createElement('input'); scrub.type = 'range'; scrub.min = 0; scrub.max = 1; scrub.step = 0.001; scrub.value = 0; scrub.className = 'dxscrub'; bar.appendChild(scrub);
+play.onclick = () => { if (mode === 'anat') return; if (!playing && t >= 1 && mode !== 'swallow') t = 0; playing = !playing; play.textContent = playing ? '❚❚' : '▶'; };
+scrub.oninput = () => { t = +scrub.value; playing = false; play.textContent = '▶'; };
+function setMode(k){ mode = k; t = 0; playing = k !== 'anat'; play.textContent = playing ? '❚❚' : '▶'; scrub.value = 0;
+  play.style.display = scrub.style.display = k === 'anat' ? 'none' : '';
+  bar.querySelectorAll('button[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  if (k === 'danger') t = 0; }
+/* ---------- sagittal geometry (anterior to the left) ---------- */
+const Y0 = 70, YB = 880;                       // skull base .. diaphragm
+const LV = {C1:96, C2:128, C3:176, C4:214, C5:252, C6:290, C7:328, T1:368, T2:408, T3:448, T4:488, T5:528, T6:568, T7:608, T8:648, T9:688, T10:728, T11:768, T12:808};
+const YF = 405;                                // alar fascia fuses with the visceral (buccopharyngeal) fascia ~T1–T2
+const xv = y => y < 340 ? 300 - 22*Math.sin(Math.PI*(y - Y0)/540) : 300 - 22*Math.sin(Math.PI*270/540) + 34*Math.sin(Math.PI*Math.min(1,(y - 340)/560))*0.9;   // front of the vertebral bodies
+// base thicknesses (px) of each layer, anterior to the vertebrae
+const tPV0 = y => lerp(30, 16, sm(300, 520, y)) * sm(Y0 - 4, Y0 + 26, y);          // prevertebral space (longus colli/capitis)
+const tDG0 = y => 10 * sm(Y0 - 2, Y0 + 18, y);                                      // danger space
+const tRP0 = y => 16 * sm(Y0 - 2, Y0 + 18, y) * (1 - sm(YF - 70, YF, y));          // retropharyngeal space
+const tWall = y => y < 335 ? 20 : 12;                                                 // constrictors / oesophageal wall
+const tLum = y => y < 120 ? 40 : y < 335 ? lerp(36, 24, sm(120, 335, y)) : 5;        // airway / oesophageal lumen
+// pus state for each compartment: {top, bot, amp, src}
+const PUS = {rp:null, dg:null, pv:null};
+const bump = (p, y) => { if (!p) return 0; const edge = 22; return p.amp * sm(p.top - edge, p.top + edge, y) * (1 - sm(p.bot - edge, p.bot + 4, y)); };
+// swallow: pharynx, buccopharyngeal fascia and the inner side of the RP space glide upward
+let lift = 0, bolus = -1;
+function layers(y){
+  const v = xv(y), pv = tPV0(y) + bump(PUS.pv, y), dg = tDG0(y) + bump(PUS.dg, y), rp = tRP0(y) + bump(PUS.rp, y);
+  const xPVF = v - pv, xAL = xPVF - dg, xBP = xAL - rp, xW = xBP - tWall(y);
+  const lum = Math.max(1.2, tLum(y) - 0.55*(bump(PUS.rp, y) + bump(PUS.dg, y)*0.5 + bump(PUS.pv, y)*0.35));
+  return {v, xPVF, xAL, xBP, xW, xL: xW - lum};
+}
+const STEP = 4;
+function pathBand(fa, fb, ya, yb){   // closed polygon between two x(y) functions
+  let d = ''; for (let y = ya; y <= yb; y += STEP) d += (d ? 'L' : 'M') + fa(y).toFixed(1) + ',' + y.toFixed(1);
+  for (let y = yb; y >= ya; y -= STEP) d += 'L' + fb(y).toFixed(1) + ',' + y.toFixed(1); return d + 'Z'; }
+function pathLine(f, ya, yb){ let d = ''; for (let y = ya; y <= yb; y += STEP) d += (d ? 'L' : 'M') + f(y).toFixed(1) + ',' + y.toFixed(1); return d; }
+/* ---------- defs: nasty pus ---------- */
+function defs(svg, id){
+  const d = el('defs', {}, svg);
+  const f = el('filter', {id:'pusF' + id, x:'-5%', y:'-5%', width:'110%', height:'110%'}, d);
+  const tb = el('feTurbulence', {type:'fractalNoise', baseFrequency:'0.045 0.09', numOctaves:'3', seed:'4', result:'n'}, f);
+  el('feColorMatrix', {in:'n', type:'matrix', values:'0 0 0 0 0.55  0 0 0 0 0.62  0 0 0 0 0.12  0 0 0 1.4 -0.45', result:'spots'}, f);
+  el('feComposite', {in:'spots', in2:'SourceGraphic', operator:'in', result:'sp'}, f);
+  el('feMerge', {}, f).append(el('feMergeNode', {in:'SourceGraphic'}), el('feMergeNode', {in:'sp'}));
+  const g = el('linearGradient', {id:'pusG' + id, x1:'0', y1:'0', x2:'1', y2:'1'}, d);
+  el('stop', {offset:'0', 'stop-color':'#e9e05a'}, g); el('stop', {offset:'.5', 'stop-color':'#c9c23a'}, g); el('stop', {offset:'1', 'stop-color':'#a7a52c'}, g);
+  const gl = el('filter', {id:'glow' + id}, d); el('feGaussianBlur', {stdDeviation:'2.2'}, gl);
+  return tb; }
+const turbS = defs(sag, 's'), turbA = defs(ax, 'a');
+/* ---------- sagittal drawing ---------- */
+const gS = el('g', {}, sag);
+function txt(svg, x, y, s, o = {}){ const e = el('text', Object.assign({x, y, fill:COL.txt, 'font-size':12, 'font-family':'IBM Plex Sans, system-ui, sans-serif'}, o), svg); e.textContent = s; return e; }
+const COMP = {
+  rp: {name:'Retropharyngeal space', col:COL.rp, d:'Between the <b>buccopharyngeal fascia</b> (visceral layer, on the pharynx) and the <b>alar fascia</b>. Skull base down to about <b>T1–T2</b>, where the two fasciae fuse. It holds fat and the <b>retropharyngeal (Rouvière) nodes</b>, split by a midline raphe. Its loose areolar tissue lets the pharynx and oesophagus glide on the spine when you swallow.'},
+  dg: {name:'Danger space', col:COL.danger, d:'Between the <b>alar fascia</b> and the <b>prevertebral fascia</b>. It is a potential space of loose areolar tissue running from the skull base to the <b>diaphragm</b> (posterior mediastinum), with no barrier on the way. It is called the danger space because infection here spreads straight down into the chest.'},
+  pv: {name:'Prevertebral space', col:COL.prev, d:'Deep to the <b>prevertebral fascia</b>, on the vertebral bodies. It holds the <b>longus colli and capitis</b>. The fascia is tied to the transverse processes on each side, and the space runs from the skull base to the <b>coccyx</b>. Pus here (spondylodiscitis, tuberculosis) stays midline, lifts the longus muscles off the spine and can track down the whole length.'},
+  bp: {name:'Buccopharyngeal fascia', col:COL.fasBP, d:'Visceral layer of the middle layer of deep cervical fascia. It covers the constrictors and is the front wall of the retropharyngeal space.'},
+  al: {name:'Alar fascia', col:COL.fasAlar, d:'The front lamina of the deep layer of deep cervical fascia. It runs from carotid sheath to carotid sheath, and is the back wall of the retropharyngeal space and the front wall of the danger space. It fuses with the buccopharyngeal fascia at about T1–T2.'},
+  pvf:{name:'Prevertebral fascia', col:COL.fasPV, d:'Deep layer of deep cervical fascia. It is attached to the transverse processes and runs from the skull base to the coccyx. It is the back wall of the danger space.'}};
+function drawSag(){
+  gS.innerHTML = '';
+  const L = y => layers(y);
+  // anterior soft tissue (schematic neck / mediastinum)
+  el('path', {d: pathBand(y => 46, y => L(y).xL - 2, Y0, YB), fill:COL.soft, opacity:.55}, gS);
+  // skull base (clivus) and occiput
+  el('path', {d:`M${xv(Y0)-70},${Y0-48} L${xv(Y0)-8},${Y0-2} L${xv(Y0)+40},${Y0-2} L${xv(Y0)+130},${Y0-30} L${xv(Y0)+130},${Y0-62} L${xv(Y0)-90},${Y0-62} Z`, fill:COL.bone, stroke:COL.boneLine}, gS);
+  txt(gS, xv(Y0) + 20, Y0 - 34, 'clivus / skull base', {fill:'#4a4436', 'font-size':11});
+  // vertebrae
+  const lv = Object.entries(LV);
+  for (let i = 0; i < lv.length; i++){ const [n, yc] = lv[i], h = n === 'C1' ? 14 : n === 'C2' ? 40 : yc < 360 ? 30 : 34, x = xv(yc);
+    if (n === 'C1'){ el('ellipse', {cx:x + 10, cy:yc, rx:10, ry:8, fill:COL.bone, stroke:COL.boneLine}, gS); }
+    else { el('rect', {x:x, y:yc - h/2, width:60, height:h, rx:5, fill:COL.bone, stroke:COL.boneLine}, gS);
+      if (i + 1 < lv.length){ const yn = lv[i+1][1]; el('rect', {x:xv((yc + yn)/2) + 2, y:yc + h/2 + 1, width:54, height:Math.max(2, yn - yc - h - 2 - (lv[i+1][0] === 'C2' ? 0 : 0)), rx:3, fill:COL.disc, opacity:.75}, gS); } }
+    txt(gS, x + 66, yc + 4, n, {fill:COL.mute, 'font-size':10}); }
+  el('path', {d:`M${xv(120)},${118} C${xv(110)+4},${100} ${xv(96)+6},${86} ${xv(96)+18},${80}`, stroke:COL.boneLine, fill:'none', 'stroke-width':6, 'stroke-linecap':'round', opacity:.7}, gS); // dens hint
+  // compartments
+  const comps = [['pv', y => L(y).xPVF, y => L(y).v, Y0, YB], ['dg', y => L(y).xAL, y => L(y).xPVF, Y0, YB], ['rp', y => L(y).xBP, y => L(y).xAL, Y0, YF]];
+  for (const [k, fa, fb, ya, yb] of comps){
+    const p = el('path', {d:pathBand(fa, fb, ya, yb), fill:COMP[k].col, opacity: hoverC === k ? .95 : .6, class:'dxc'}, gS);
+    p.onmouseenter = () => { hoverC = k; }; p.onmouseleave = () => { if (hoverC === k) hoverC = null; };
+    p.onclick = () => { axY = Math.max(Y0 + 30, Math.min(YB - 30, axY)); };
+  }
+  // longus muscles inside the prevertebral space
+  el('path', {d:pathBand(y => L(y).v - (tPV0(y) - 3) + bump(PUS.pv, y)*0.05 - 0, y => L(y).v - 3 - bump(PUS.pv, y)*0.0, Y0 + 14, 520).replace(/Z$/, 'Z'), fill:COL.longus, opacity:.85}, gS);
+  // fascial lines
+  el('path', {d:pathLine(y => L(y).xPVF, Y0, YB), stroke:COL.fasPV, 'stroke-width':2, fill:'none'}, gS);
+  el('path', {d:pathLine(y => L(y).xAL, Y0, YB), stroke:COL.fasAlar, 'stroke-width':2, fill:'none'}, gS);
+  el('path', {d:pathLine(y => L(y).xBP, Y0, YB), stroke:COL.fasBP, 'stroke-width':2, fill:'none'}, gS);
+  // gliding strands: loose areolar fibres across the RP and danger spaces, tilting as the pharynx moves
+  for (let y = Y0 + 30; y < YB - 10; y += 26){ const l = L(y), sh = lift*sm(Y0, 140, y)*(1 - sm(260, 420, y));
+    if (y < YF - 30) el('line', {x1:l.xBP + 1, y1:y - sh, x2:l.xAL - 1, y2:y, stroke:'#cfe0f2', 'stroke-width':.8, opacity:.55}, gS);
+    el('line', {x1:l.xAL + 1, y1:y - sh*0.25, x2:l.xPVF - 1, y2:y, stroke:'#f0cfd6', 'stroke-width':.7, opacity:.45}, gS); }
+  // pharynx / oesophagus wall and lumen (lifted while swallowing)
+  const up = y => lift*sm(Y0, 140, y)*(1 - sm(260, 420, y));
+  const wall = el('path', {d:pathBand(y => L(y).xW, y => L(y).xBP, Y0 + 6, YB), fill:COL.pharynx, opacity:.95}, gS);
+  wall.setAttribute('transform', '');
+  const wp = []; for (let y = Y0 + 6; y <= YB; y += STEP) wp.push([L(y).xW, y - up(y)]); for (let y = YB; y >= Y0 + 6; y -= STEP) wp.push([L(y).xBP, y - up(y)]);
+  wall.setAttribute('d', 'M' + wp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z');
+  const lp = []; for (let y = Y0 + 10; y <= YB; y += STEP) lp.push([L(y).xL, y - up(y)]); for (let y = YB; y >= Y0 + 10; y -= STEP) lp.push([L(y).xW, y - up(y)]);
+  el('path', {d:'M' + lp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L') + 'Z', fill:COL.lumen}, gS);
+  if (bolus >= 0){ const yb = lerp(Y0 + 40, 700, bolus), l = L(yb); el('ellipse', {cx:(l.xL + l.xW)/2 + 2, cy:yb - up(yb), rx:Math.max(5, (l.xW - l.xL)/2 + (yb > 335 ? 4 : 0)), ry:16, fill:'#c9a46a', opacity:.9}, gS); }
+  // larynx / hyoid hint riding up with the swallow
+  el('ellipse', {cx:L(300).xL - 26, cy:300 - lift*0.9, rx:16, ry:34, fill:'none', stroke:'#c8b9a0', 'stroke-width':2.4, opacity:.7}, gS);
+  txt(gS, L(300).xL - 70, 300 - lift*0.9 - 40, 'larynx', {fill:COL.mute, 'font-size':10});
+  // pus
+  pusSag();
+  // labels
+  const lab = (k, y, dx, text) => { const l = L(y), xs = {rp:(l.xBP + l.xAL)/2, dg:(l.xAL + l.xPVF)/2, pv:(l.xPVF + l.v)/2, bp:l.xBP, al:l.xAL, pvf:l.xPVF}[k];
+    el('line', {x1:xs, y1:y, x2:dx, y2:y + (k === 'bp' ? -8 : 0), stroke:'#cfd6de', 'stroke-width':.8, opacity:.8}, gS);
+    const e = txt(gS, dx - 4, y + 4 + (k === 'bp' ? -8 : 0), text, {'text-anchor':'end', 'font-size':11.5, fill: hoverC === k ? '#fff' : COL.txt, 'font-weight': hoverC === k ? 700 : 400});
+    e.style.cursor = 'pointer'; e.onmouseenter = () => hoverC = k; e.onmouseleave = () => { if (hoverC === k) hoverC = null; }; };
+  lab('rp', 232, 150, 'retropharyngeal space'); lab('dg', 520, 150, 'danger space'); lab('pv', 610, 150, 'prevertebral space');
+  lab('bp', 196, 150, 'buccopharyngeal fascia'); lab('al', 270, 150, 'alar fascia'); lab('pvf', 660, 150, 'prevertebral fascia');
+  // fusion level and diaphragm
+  el('line', {x1:L(YF).xBP - 10, y1:YF, x2:L(YF).v, y2:YF, stroke:'#fff', 'stroke-dasharray':'3 3', opacity:.6}, gS);
+  txt(gS, L(YF).xBP - 14, YF + 4, 'alar + visceral fasciae fuse (T1–T2)', {'text-anchor':'end', 'font-size':10.5, fill:COL.mute});
+  el('path', {d:`M40,${YB - 6} C150,${YB - 40} 260,${YB - 44} ${xv(YB) + 70},${YB - 8}`, stroke:'#c9b089', 'stroke-width':4, fill:'none', opacity:.75}, gS);
+  txt(gS, 52, YB - 24, 'diaphragm', {fill:COL.mute, 'font-size':10.5});
+  txt(gS, xv(YB) + 8, YB - 14, '↓ to coccyx', {fill:COL.prev, 'font-size':10.5});
+  // axial level marker
+  const la = L(axY); el('line', {x1:40, y1:axY, x2:la.v + 66, y2:axY, stroke:'#7ab8e8', 'stroke-width':1.2, 'stroke-dasharray':'6 4'}, gS);
+  const hd = el('circle', {cx:la.v + 74, cy:axY, r:7, fill:'#7ab8e8', class:'dxhandle'}, gS); hd.style.cursor = 'ns-resize';
+  txt(gS, la.v + 84, axY - 10, 'axial', {fill:'#7ab8e8', 'font-size':10.5});
+}
+function pusSag(){
+  const L = y => layers(y);
+  const fill = (k, fa, fb, p, yEnd) => { if (!p || p.front <= 0) return;
+    const ya = Math.max(Y0, p.src - p.front*(p.src - p.top)), yb = Math.min(yEnd, p.src + p.front*(p.bot - p.src));
+    if (yb - ya < 2) return;
+    el('path', {d:pathBand(fa, fb, ya, yb), fill:'url(#pusGs)', filter:'url(#pusFs)', opacity:.96}, gS);
+    // leading edges: a bubbling meniscus
+    for (const ye of [ya, yb]){ const xa = fa(ye), xb = fb(ye); el('ellipse', {cx:(xa + xb)/2, cy:ye, rx:Math.max(2, (xb - xa)/2), ry:3 + 1.5*Math.sin(loopT*6 + ye), fill:'#d9d24a', opacity:.85}, gS); } };
+  fill('pv', y => L(y).xPVF + .8, y => L(y).v - .8, PUS.pv, YB);
+  fill('dg', y => L(y).xAL + .8, y => L(y).xPVF - .8, PUS.dg, YB);
+  fill('rp', y => L(y).xBP + .8, y => L(y).xAL - .8, PUS.rp, YF);
+  if (PUS.node){ const l = L(PUS.node.y); el('circle', {cx:(l.xBP + l.xAL)/2 - 0, cy:PUS.node.y, r:PUS.node.r, fill: PUS.node.sup ? 'url(#pusGs)' : '#8fa3b8', stroke:'#2d3a48', filter: PUS.node.sup ? 'url(#pusFs)' : null}, gS); }
+  if (PUS.breach){ const l = L(PUS.breach.y); el('circle', {cx:l.xAL, cy:PUS.breach.y, r:6 + 3*Math.sin(loopT*9), fill:'none', stroke:'#ff6040', 'stroke-width':2, opacity:PUS.breach.a}, gS); }
+  if (PUS.disc){ const y = PUS.disc.y, x = xv(y); el('rect', {x:x + 2, y:y - 5, width:54, height:10, rx:3, fill:'url(#pusGs)', filter:'url(#pusFs)', opacity:PUS.disc.a}, gS); }
+}
+/* ---------- axial drawing at the chosen level (anterior up) ---------- */
+const gA = el('g', {}, ax);
+function drawAx(){
+  gA.innerHTML = '';
+  const y = axY, l = layers(y), cx = 230;
+  const thorax = y > 345;
+  // AP thicknesses at this level from the sagittal model (px scale ~1.25)
+  const k = 1.0, pv = (l.v - l.xPVF)*k, dg = (l.xPVF - l.xAL)*k, rp = (l.xAL - l.xBP)*k, wall = tWall(y)*k*.8, lum = (l.xW - l.xL)*k;
+  const yV = 270;                                            // front of the vertebral body
+  // vertebral body + posterior elements
+  el('ellipse', {cx, cy:yV + 34, rx:42, ry:34, fill:COL.bone, stroke:COL.boneLine}, gA);
+  el('path', {d:`M${cx-70},${yV+30} Q${cx-58},${yV+12} ${cx-38},${yV+18} L${cx-34},${yV+40} Q${cx-60},${yV+46} ${cx-70},${yV+30}Z`, fill:COL.bone, stroke:COL.boneLine}, gA);
+  el('path', {d:`M${cx+70},${yV+30} Q${cx+58},${yV+12} ${cx+38},${yV+18} L${cx+34},${yV+40} Q${cx+60},${yV+46} ${cx+70},${yV+30}Z`, fill:COL.bone, stroke:COL.boneLine}, gA);
+  el('path', {d:`M${cx-30},${yV+62} Q${cx},${yV+120} ${cx+30},${yV+62}`, fill:'none', stroke:COL.boneLine, 'stroke-width':10, 'stroke-linecap':'round', opacity:.8}, gA);
+  el('circle', {cx, cy:yV + 88, r:16, fill:'#1a2028', stroke:'#3a4450'}, gA);
+  // prevertebral fascia: transverse process to transverse process, arching over the longus
+  const yPVF = yV - pv, yAL = yPVF - dg, yBP = yAL - rp;
+  const arc = (yy, half, drop) => `M${cx - half},${yV + drop} C${cx - half},${yy - 2} ${cx - half*0.55},${yy} ${cx},${yy} C${cx + half*0.55},${yy} ${cx + half},${yy - 2} ${cx + half},${yV + drop}`;
+  const band = (y1, y2, h1, h2, d1, d2) => arc(y1, h1, d1) + ' ' + `L${cx + h2},${yV + d2} C${cx + h2},${y2 - 2} ${cx + h2*0.55},${y2} ${cx},${y2} C${cx - h2*0.55},${y2} ${cx - h2},${y2 - 2} ${cx - h2},${yV + d2} Z`;
+  const pvP = el('path', {d:band(yPVF, yV + 2, 72, 40, 24, 10), fill:COMP.pv.col, opacity: hoverC === 'pv' ? .95 : .6}, gA);
+  const dgP = el('path', {d:band(yAL, yPVF, 104, 72, 4, 24), fill:COMP.dg.col, opacity: hoverC === 'dg' ? .95 : .6}, gA);
+  const rpP = thorax ? null : el('path', {d:band(yBP, yAL, 108, 104, -6, 4), fill:COMP.rp.col, opacity: hoverC === 'rp' ? .95 : .6}, gA);
+  [['pv', pvP], ['dg', dgP], ['rp', rpP]].forEach(([kk, p]) => { if (p){ p.onmouseenter = () => hoverC = kk; p.onmouseleave = () => { if (hoverC === kk) hoverC = null; }; } });
+  // longus colli / capitis
+  if (y < 540){ const lh = Math.min(12, pv*0.42); el('ellipse', {cx:cx - 20, cy:yV - lh - 1 - (PUS.pv ? bump(PUS.pv, y)*k*0.55 : 0), rx:15, ry:lh, fill:COL.longus}, gA); el('ellipse', {cx:cx + 20, cy:yV - lh - 1 - (PUS.pv ? bump(PUS.pv, y)*k*0.55 : 0), rx:15, ry:lh, fill:COL.longus}, gA); }
+  // pus in each compartment at this level
+  const pusAt = (p, ya, yb, h1, h2, d1, d2, hard) => { if (!p || p.front <= 0) return; const top = Math.max(Y0, p.src - p.front*(p.src - p.top)), bot = Math.min(hard, p.src + p.front*(p.bot - p.src)); if (y < top || y > bot) return;
+    el('path', {d:band(ya + 1, yb - 1, h1 - 3, h2 - 3, d1, d2), fill:'url(#pusGa)', filter:'url(#pusFa)', opacity:.96}, gA); };
+  pusAt(PUS.pv, yPVF, yV + 2, 72, 40, 24, 10, YB); pusAt(PUS.dg, yAL, yPVF, 104, 72, 4, 24, YB); if (!thorax) pusAt(PUS.rp, yBP, yAL, 108, 104, -6, 4, YF);
+  // fascia lines
+  el('path', {d:arc(yPVF, 72, 24), fill:'none', stroke:COL.fasPV, 'stroke-width':2}, gA);
+  el('path', {d:arc(yAL, 104, 4), fill:'none', stroke:COL.fasAlar, 'stroke-width':2}, gA);
+  if (!thorax){ el('path', {d:arc(yBP, 108, -6), fill:'none', stroke:COL.fasBP, 'stroke-width':2}, gA);
+    el('line', {x1:cx, y1:yBP, x2:cx, y2:yAL, stroke:'#e8eef5', 'stroke-width':1, 'stroke-dasharray':'2 2', opacity:.7}, gA); }
+  // carotid sheaths (alar fascia runs between them)
+  for (const s of [-1, 1]){ el('ellipse', {cx:cx + s*118, cy:yV - 4, rx:22, ry:18, fill:'none', stroke:COL.sheath, 'stroke-width':1.6, 'stroke-dasharray':'3 2'}, gA);
+    el('circle', {cx:cx + s*112, cy:yV - 2, r:7, fill:'#c0392b'}, gA); el('circle', {cx:cx + s*126, cy:yV - 8, r:9, fill:'#2e5fa8'}, gA); }
+  // pharynx (or oesophagus) with lumen, pushed forward by any distension
+  const pw = thorax ? 36 : 92, ph = thorax ? 26 : Math.max(36, 30 + lum*0.9);
+  const pcy = (thorax ? yBP : yBP) - ph/2 - 0;
+  el('ellipse', {cx, cy:pcy, rx:pw, ry:ph/2, fill:COL.pharynx}, gA);
+  el('ellipse', {cx, cy:pcy - 2, rx:pw - wall, ry:Math.max(1.2, ph/2 - wall*0.8 - (36 - Math.min(36, lum))*0.3), fill:COL.lumen}, gA);
+  txt(gA, cx, pcy + 4, thorax ? 'oesophagus' : 'pharynx', {'text-anchor':'middle', fill:'#e6c3c1', 'font-size':11});
+  txt(gA, cx, yV + 40, 'vertebral body', {'text-anchor':'middle', fill:'#5a523f', 'font-size':10.5});
+  txt(gA, cx - 140, yV + 30, 'carotid', {'text-anchor':'middle', fill:COL.sheath, 'font-size':10}); txt(gA, cx - 140, yV + 42, 'sheath', {'text-anchor':'middle', fill:COL.sheath, 'font-size':10});
+  if (thorax) txt(gA, cx, 30, 'below T1–T2: no retropharyngeal space (fasciae fused)', {'text-anchor':'middle', fill:COL.mute, 'font-size':11});
+  else txt(gA, cx + 4, yBP - ph - 10 > 20 ? 24 : 24, '', {});
+  const lvl = Object.entries(LV).reduce((a, b) => Math.abs(b[1] - y) < Math.abs(a[1] - y) ? b : a)[0];
+  axCap.innerHTML = `<b>Axial at ${lvl}</b> · drag the blue line on the sagittal view to move this level. Anterior is up.`;
+}
+/* ---------- scenarios ---------- */
+const CAP = {
+  anat:'<b>Three potential spaces behind the pharynx.</b> From front to back: the <b>retropharyngeal space</b> (blue), the <b>danger space</b> (dark red) and the <b>prevertebral space</b> (green), separated by the <b>buccopharyngeal</b>, <b>alar</b> and <b>prevertebral</b> fasciae. Hover any of them to read about it.',
+  swallow:[[0, '<b>Swallowing.</b> The pharynx and larynx rise, and the bolus passes down. The loose areolar tissue of the retropharyngeal space (blue strands) lets the visceral column glide up and down on the spine. The danger space gives a second, smaller gliding plane. The longus muscles and the prevertebral fascia stay fixed to the vertebrae.']],
+  rp:[[0, '<b>Retropharyngeal abscess.</b> It usually starts in a <b>lateral retropharyngeal (Rouvière) node</b> at C1–C2, after a pharyngeal infection. Most cases are in children, because these nodes involute later in childhood.'],
+      [.18, 'The node <b>suppurates</b>. While the pus is still held inside the node capsule, it is a suppurative node, not yet an abscess.'],
+      [.32, 'The capsule ruptures and pus enters the <b>retropharyngeal space</b>. It spreads freely up to the skull base and down the loose areolar plane.'],
+      [.62, 'The space <b>distends</b> and bows the posterior pharyngeal wall forward, narrowing the airway. In the axial view it is a midline-spanning, rectangular collection between the fasciae.'],
+      [.85, 'It <b>stops at about T1–T2</b>, where the alar and buccopharyngeal fasciae fuse. That fusion is the floor of the retropharyngeal space.']],
+  danger:[[0, '<b>When the alar fascia gives way.</b> A tense retropharyngeal abscess can break through the thin <b>alar fascia</b>. The fascial floor at T1–T2 no longer holds it back.'],
+      [.2, 'Pus floods the <b>danger space</b>. Nothing stops it from running down behind the oesophagus.'],
+      [.55, 'It tracks into the <b>posterior mediastinum</b>, all the way to the <b>diaphragm</b>, causing <b>descending necrotising mediastinitis</b>.'],
+      [.85, 'On imaging, fluid behind the oesophagus below T2 means the danger space is involved.']],
+  prev:[[0, '<b>Prevertebral abscess.</b> It usually comes from the spine: <b>spondylodiscitis</b>, vertebral osteomyelitis or tuberculosis (Pott disease), shown here at C5–C6.'],
+      [.2, 'Pus leaves the disc and lifts the <b>prevertebral fascia</b>. It stays <b>deep to the fascia</b>, so it is midline and lifts the longus muscles off the vertebral bodies.'],
+      [.5, 'It spreads up and down the <b>prevertebral space</b>, which runs from the skull base to the coccyx. The fascia is tied to the transverse processes, so the collection stays near the midline.'],
+      [.82, 'The <b>alar fascia</b> and the danger space lie in front of it, so the posterior pharyngeal wall is pushed forward more gently than by a retropharyngeal abscess.']]};
+function scenario(){
+  PUS.rp = PUS.dg = PUS.pv = null; PUS.node = PUS.breach = PUS.disc = null; lift = 0; bolus = -1;
+  if (mode === 'swallow'){ const c = (t*1.0) % 1, ph = c < .55 ? Math.sin(Math.PI*c/.55) : 0; lift = 26*ph; bolus = c < .85 ? c/.85 : -1; return; }
+  if (mode === 'rp' || mode === 'danger'){
+    const tt = mode === 'danger' ? 1 : t;
+    PUS.node = {y:LV.C2 - 8, r: lerp(5, 10, sm(0, .25, tt)), sup: tt > .18};
+    if (tt > .3) PUS.node = null;
+    const f = sm(.3, .85, tt);
+    PUS.rp = {src:LV.C2 - 8, top:Y0 + 4, bot:YF - 6, front:f, amp: 26*sm(.45, .9, tt)};
+    if (mode === 'danger'){ PUS.breach = {y:LV.C3 + 6, a:1 - sm(.1, .5, t)};
+      PUS.dg = {src:LV.C3 + 6, top:Y0 + 4, bot:YB - 14, front:sm(.12, .8, t), amp: 16*sm(.25, .9, t)}; }
+  }
+  if (mode === 'prev'){ PUS.disc = {y:(LV.C5 + LV.C6)/2, a:sm(0, .15, t)};
+    PUS.pv = {src:(LV.C5 + LV.C6)/2, top:Y0 + 8, bot:YB - 8, front:sm(.15, .9, t), amp: 14*sm(.3, .9, t)}; }
+}
+function caption(){
+  if (mode === 'anat'){ cap.innerHTML = hoverC ? `<b>${COMP[hoverC].name}.</b> ${COMP[hoverC].d}` : CAP.anat; return; }
+  const list = CAP[mode]; let s = list[0][1]; for (const [a, c] of list) if (t >= a) s = c;
+  cap.innerHTML = (hoverC ? `<div class="dxhov"><b>${COMP[hoverC].name}.</b> ${COMP[hoverC].d}</div>` : '') + s;
+}
+key.innerHTML = ['rp','dg','pv'].map(k => `<span><i style="background:${COMP[k].col}"></i>${COMP[k].name}</span>`).join('') +
+  ['bp','al','pvf'].map(k => `<span><i style="background:${COMP[k].col};height:3px;margin-top:4px"></i>${COMP[k].name}</span>`).join('') + '<span><i style="background:#d6cf45"></i>pus</span>';
+/* ---------- interaction: drag the axial level ---------- */
+let drag = false;
+const toY = e => { const r = sag.getBoundingClientRect(), vb = 900/ r.height; return (e.clientY - r.top)*(900/r.height) * (r.width/r.height > 440/900 ? 1 : 1); };
+sag.addEventListener('pointerdown', e => { const y = svgY(e); if (Math.abs(y - axY) < 22){ drag = true; sag.setPointerCapture(e.pointerId); } });
+sag.addEventListener('pointermove', e => { if (drag){ axY = Math.max(Y0 + 20, Math.min(YB - 20, svgY(e))); } });
+sag.addEventListener('pointerup', () => drag = false);
+function svgY(e){ const pt = sag.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(sag.getScreenCTM().inverse()); return p.y; }
+/* ---------- loop ---------- */
+let last = performance.now(), visible = false;
+function frame(now){ requestAnimationFrame(frame); if (!visible) return; const dt = Math.min(.1, (now - last)/1000); last = now; loopT = now/1000;
+  if (playing){ t += dt/(mode === 'swallow' ? 2.6 : mode === 'danger' ? 9 : 11); if (mode === 'swallow') t %= 1; else if (t >= 1){ t = 1; playing = false; play.textContent = '▶'; } scrub.value = t; }
+  turbS.setAttribute('seed', String(4 + Math.floor(loopT*3) % 7)); turbA.setAttribute('seed', String(4 + Math.floor(loopT*3) % 7));
+  scenario(); drawSag(); drawAx(); caption(); }
+requestAnimationFrame(frame);
+window.DXSPACES = {show(on){ visible = on; host.style.display = on ? '' : 'none'; if (on && !bar.querySelector('.on')) setMode('anat'); }};
+setMode('anat');
+})();
+
+(function(){ const s0 = setSection; setSection = function(id){ s0(id); if (window.DXSPACES) DXSPACES.show(section.id === 'spaces'); }; })();
+
+(function(){ const b = document.getElementById('mouthBtn'), s = document.getElementById('jOpen'); if (!b || !s) return;
+  let anim = null; const DUR = 2600;
+  const label = () => { const v = +s.value, goingOpen = anim ? anim.to > anim.from : v < .5; b.textContent = goingOpen ? (anim ? '👄 Opening…' : '👄 Open mouth') : (anim ? '👄 Closing…' : '👄 Close mouth'); b.classList.toggle('busy', !!anim); };
+  const set = v => { s.value = v; s.dispatchEvent(new Event('input')); };
+  b.onclick = () => { const from = +s.value, to = from < .5 ? 1 : 0; anim = {from, to, t0: performance.now(), dur: DUR*Math.max(.35, Math.abs(to-from))}; label();
+    const step = now => { if (!anim) return; const u = Math.min(1, (now-anim.t0)/anim.dur), e = u < .5 ? 4*u*u*u : 1 - Math.pow(-2*u+2, 3)/2; set(anim.from + (anim.to-anim.from)*e);
+      if (u < 1) requestAnimationFrame(step); else { anim = null; label(); } };
+    requestAnimationFrame(step); };
+  s.addEventListener('input', e => { if (e.isTrusted) anim = null; label(); });
+  const ss = setSection; setSection = function(id){ anim = null; const r = ss(id); label(); b.style.display = section.id === 'spaces' ? 'none' : ''; return r; };
+  label(); })();
+
+/* ===== Segmentation editor: paint salivary glands, ICAs and vertebral arteries on the MPRs ===== */
+(function(){
+const EDIT_IDS = [70,71,72,73,74,75,76,77,78,79,30,31,36,37];
+const ALLOW = /[?&]edit\b/.test(location.search) || !/github\.io$/i.test(location.hostname);
+const row = document.getElementById('tSec'); if (!row || !ALLOW) return;
+window.EDITED = window.EDITED || new Set();
+const btn = document.createElement('button'); btn.className = 'tbtn'; btn.id = 'tEdit'; btn.textContent = '✎ Edit'; btn.title = 'Paint or erase the salivary glands, ducts, ICAs and vertebral arteries on the slices';
+row.after(btn);
+const bar = document.createElement('div'); bar.id = 'edBar'; bar.style.display = 'none';
+bar.innerHTML = `<div class="edr"><select id="edId"></select>
+  <span class="seg"><button class="tbtn on" data-m="paint">Paint</button><button class="tbtn" data-m="erase">Erase</button></span>
+  <label class="edl">Brush <input id="edR" type="range" min="0.4" max="8" step="0.1" value="2"><span id="edRv">2.0 mm</span></label></div>
+  <div class="edr"><label class="edl"><input type="checkbox" id="edProt" checked> Don't overwrite other structures</label>
+  <label class="edl" title="paint a short stack of slices at once, for tubes that run through the plane"><input type="checkbox" id="edThick"> 3D brush</label>
+  <button class="tbtn" id="edUndo" title="Ctrl/⌘-Z">↶ Undo</button><button class="tbtn" id="edExp">Export…</button><button class="tbtn" id="edImp">Import…</button><input type="file" id="edFile" accept=".json" style="display:none"></div>
+  <div class="edhint">Drag on any slice to paint. The wheel still scrolls slices, and <b>Alt-click</b> moves the crosshair. The 3D surface rebuilds a moment after each stroke. Edits are saved in this browser. Use <b>Export</b> to send them to me.</div>`;
+{ const outer = row.parentElement.parentElement; outer.after(bar); }
+const st = document.createElement('style'); st.textContent = `#edBar{margin:6px 0 4px;padding:8px;border:1px solid #e8c27a55;border-radius:8px;background:#e8c27a0d;display:flex;flex-direction:column;gap:6px;font-size:12px}
+#edBar .edr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#edBar .seg{display:inline-flex;gap:0}#edBar .seg .tbtn{border-radius:0}#edBar .seg .tbtn:first-child{border-radius:6px 0 0 6px}#edBar .seg .tbtn:last-child{border-radius:0 6px 6px 0}
+#edBar .edl{display:inline-flex;gap:5px;align-items:center;color:#c9d1da}#edBar select{max-width:210px}#edBar .edhint{color:#93a0ad;line-height:1.4}#tEdit.on{background:#e8c27a;color:#15181e;border-color:#e8c27a}
+.edCur{position:fixed;pointer-events:none;border:1.5px solid #ffe08a;border-radius:50%;box-shadow:0 0 0 1px #0008;z-index:50;display:none;transform:translate(-50%,-50%)}`;
+document.head.appendChild(st);
+const sel = bar.querySelector('#edId'); EDIT_IDS.forEach(id => { if (!LAB[id]) return; const o = document.createElement('option'); o.value = id; o.textContent = LAB[id].name; sel.appendChild(o); });
+const cur = document.createElement('div'); cur.className = 'edCur'; document.body.appendChild(cur);
+let on = false, mode = 'paint', R = 2, prot = true, thick = false, stroke = null; const undo = [];
+const rv = bar.querySelector('#edRv');
+bar.querySelector('#edR').oninput = e => { R = +e.target.value; rv.textContent = R.toFixed(1) + ' mm'; };
+bar.querySelector('#edProt').onchange = e => prot = e.target.checked;
+bar.querySelector('#edThick').onchange = e => thick = e.target.checked;
+bar.querySelectorAll('.seg .tbtn').forEach(b => b.onclick = () => { mode = b.dataset.m; bar.querySelectorAll('.seg .tbtn').forEach(x => x.classList.toggle('on', x === b)); });
+btn.onclick = () => { on = !on; btn.classList.toggle('on', on); bar.style.display = on ? '' : 'none'; cur.style.display = 'none';
+  if (on){ const id = +sel.value; if (hidden.has(id)){ hidden.delete(id); apply(); } } };
+sel.onchange = () => { const id = +sel.value; if (hidden.has(id)){ hidden.delete(id); apply(); } };
+/* ---- geometry helpers ---- */
+const NXY = () => NX*NY;
+const vox2lps = (i, j, k) => [Vm.ipp[0] + i*Vm.px, Vm.ipp[1] + j*Vm.px, Vm.ipp[2] + k*Vm.dz];
+const lps2vox = P => [(P[0]-Vm.ipp[0])/Vm.px, (P[1]-Vm.ipp[1])/Vm.px, (P[2]-Vm.ipp[2])/Vm.dz];
+const normalOf = p => p === 'ax' ? FR.S : p === 'co' ? FR.A : FR.X;
+function paintAt(p, Q){
+  const id = +sel.value, n = normalOf(p), c = lps2vox(Q), rv = [R/Vm.px, R/Vm.px, R/Vm.dz].map(x => Math.ceil(x) + 1);
+  const half = thick ? R : 0.5*Math.max(Vm.px, Vm.dz)*1.05, R2 = R*R, rec = stroke.rec; let ch = 0;
+  for (let k = Math.max(0, Math.floor(c[2]-rv[2])); k <= Math.min(NZ-1, Math.ceil(c[2]+rv[2])); k++)
+  for (let j = Math.max(0, Math.floor(c[1]-rv[1])); j <= Math.min(NY-1, Math.ceil(c[1]+rv[1])); j++)
+  for (let i = Math.max(0, Math.floor(c[0]-rv[0])); i <= Math.min(NX-1, Math.ceil(c[0]+rv[0])); i++){
+    const P = vox2lps(i, j, k), d = [P[0]-Q[0], P[1]-Q[1], P[2]-Q[2]], dn = d[0]*n[0] + d[1]*n[1] + d[2]*n[2];
+    if (Math.abs(dn) > half) continue; const r2 = d[0]*d[0] + d[1]*d[1] + d[2]*d[2] - (thick ? 0 : dn*dn); if (r2 > R2) continue;
+    const o = k*NXY() + j*NX + i, v = lab[o];
+    if (mode === 'paint'){ if (v === id || (v !== 0 && prot) || (v !== 0 && !EDIT_IDS.includes(v) && LAB[v] && LAB[v].ctxBone)) continue; if (!rec.has(o)) rec.set(o, v); lab[o] = id; ch++; if (v && v !== id) stroke.ids.add(v); }
+    else { if (v !== id) continue; if (!rec.has(o)) rec.set(o, v); lab[o] = 0; ch++; }
+  }
+  if (ch){ stroke.ids.add(id); drawAllMPR(); }
+}
+function evToLPS(cvs, el, ev){ const r = cvs.getBoundingClientRect(), P = el._P; if (!P) return null; const x = (ev.clientX - r.left)/r.width*P.w, y = (ev.clientY - r.top)/r.height*P.h; return LofF(P.F(x - .5, y - .5)); }
+document.querySelectorAll('.mprv').forEach(el => {
+  const p = el.dataset.p, cvs = el.querySelector('canvas'); if (!cvs) return;
+  const showCur = ev => { if (!on || !el._P){ cur.style.display = 'none'; return; } const r = cvs.getBoundingClientRect(), pxmm = r.width/(el._P.w*FB.s); cur.style.display = ''; cur.style.left = ev.clientX + 'px'; cur.style.top = ev.clientY + 'px'; cur.style.width = cur.style.height = (2*R*pxmm) + 'px'; cur.style.borderColor = mode === 'erase' ? '#ff8a7a' : '#ffe08a'; };
+  cvs.addEventListener('pointerdown', ev => { if (!on || ev.altKey || ev.button !== 0) return; ev.preventDefault(); ev.stopImmediatePropagation(); cvs.setPointerCapture(ev.pointerId);
+    stroke = {rec: new Map(), ids: new Set(), p, last: null}; const Q = evToLPS(cvs, el, ev); if (Q){ paintAt(p, Q); stroke.last = Q; } }, true);
+  cvs.addEventListener('pointermove', ev => { showCur(ev); if (!on || !stroke || stroke.p !== p) return; ev.stopImmediatePropagation(); const Q = evToLPS(cvs, el, ev); if (!Q) return;
+    const L = stroke.last, d = L ? Math.hypot(Q[0]-L[0], Q[1]-L[1], Q[2]-L[2]) : 0, n = Math.max(1, Math.ceil(d/(R*0.4)));
+    for (let s = 1; s <= n; s++){ const t = s/n; paintAt(p, L ? [L[0] + (Q[0]-L[0])*t, L[1] + (Q[1]-L[1])*t, L[2] + (Q[2]-L[2])*t] : Q); } stroke.last = Q; }, true);
+  const end = ev => { if (!stroke || stroke.p !== p) return; if (stroke.rec.size){ undo.push(stroke); if (undo.length > 60) undo.shift(); stroke.ids.forEach(scheduleRebuild); save(); } stroke = null; };
+  cvs.addEventListener('pointerup', end, true); cvs.addEventListener('pointercancel', end, true);
+  cvs.addEventListener('pointerleave', () => cur.style.display = 'none');
+  cvs.addEventListener('click', ev => { if (on && !ev.altKey){ ev.stopImmediatePropagation(); } }, true);
+});
+function doUndo(){ const s = undo.pop(); if (!s) return; for (const [o, v] of s.rec) lab[o] = v; drawAllMPR(); s.ids.forEach(scheduleRebuild); save(); }
+bar.querySelector('#edUndo').onclick = doUndo;
+addEventListener('keydown', e => { if (on && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); doUndo(); } });
+/* ---- 3D rebuild: surface nets on a lightly blurred mask, then Taubin smoothing ---- */
+const pend = new Set(); let tmr = 0;
+function scheduleRebuild(id){ pend.add(id); clearTimeout(tmr); tmr = setTimeout(() => { for (const i of pend) rebuild(i); pend.clear(); }, 350); }
+function rebuild(id){
+  EDITED.add(id);
+  let lo = [NX, NY, NZ], hi = [-1, -1, -1]; const nxy = NXY();
+  for (let k = 0; k < NZ; k++){ const ko = k*nxy; for (let j = 0; j < NY; j++){ const jo = ko + j*NX; for (let i = 0; i < NX; i++) if (lab[jo + i] === id){ if (i < lo[0]) lo[0] = i; if (j < lo[1]) lo[1] = j; if (k < lo[2]) lo[2] = k; if (i > hi[0]) hi[0] = i; if (j > hi[1]) hi[1] = j; if (k > hi[2]) hi[2] = k; } } }
+  const m = meshes[id];
+  if (hi[0] < 0){ if (m){ m.vis = false; m.empty = true; } apply(); return; }
+  const pad = 3; lo = lo.map(x => x - pad); hi = hi.map(x => x + pad);
+  const W = hi[0]-lo[0]+1, H = hi[1]-lo[1]+1, D = hi[2]-lo[2]+1, N = W*H*D;
+  let f = new Float32Array(N);
+  for (let k = 0; k < D; k++){ const kk = k + lo[2]; if (kk < 0 || kk >= NZ) continue; for (let j = 0; j < H; j++){ const jj = j + lo[1]; if (jj < 0 || jj >= NY) continue; for (let i = 0; i < W; i++){ const ii = i + lo[0]; if (ii < 0 || ii >= NX) continue; if (lab[kk*nxy + jj*NX + ii] === id) f[(k*H + j)*W + i] = 1; } } }
+  const blur = (a, stride, len, outer) => { const b = new Float32Array(N); for (let o = 0; o < N; o++){ const c = Math.floor(o/stride) % len; let s = a[o]*2, w = 2; if (c > 0){ s += a[o-stride]; w++; } if (c < len-1){ s += a[o+stride]; w++; } b[o] = s/w; } return b; };
+  for (let r = 0; r < 1; r++){ f = blur(f, 1, W); f = blur(f, W, H); f = blur(f, W*H, D); }
+  const iso = 0.5, vid = new Int32Array(N).fill(-1), P = [];
+  const at = (i, j, k) => f[(k*H + j)*W + i];
+  for (let k = 0; k < D-1; k++) for (let j = 0; j < H-1; j++) for (let i = 0; i < W-1; i++){
+    let msk = 0, c = 0, sx = 0, sy = 0, sz = 0; const v = [];
+    for (let q = 0; q < 8; q++){ const a = at(i + (q&1), j + ((q>>1)&1), k + ((q>>2)&1)); v.push(a); if (a > iso) msk |= 1 << q; }
+    if (msk === 0 || msk === 255) continue;
+    for (const [a, b] of [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]]){
+      if ((v[a] > iso) === (v[b] > iso)) continue; const t = (iso - v[a])/(v[b] - v[a]);
+      sx += (a&1) + t*((b&1) - (a&1)); sy += ((a>>1)&1) + t*(((b>>1)&1) - ((a>>1)&1)); sz += ((a>>2)&1) + t*(((b>>2)&1) - ((a>>2)&1)); c++; }
+    vid[(k*H + j)*W + i] = P.length/3; P.push(i + sx/c, j + sy/c, k + sz/c);
+  }
+  const I = [], cell = (i, j, k) => vid[(k*H + j)*W + i];
+  for (let k = 1; k < D-1; k++) for (let j = 1; j < H-1; j++) for (let i = 1; i < W-1; i++){
+    const a0 = at(i, j, k) > iso;
+    const quad = (q, flip) => { if (q.some(x => x < 0)) return; if (flip) I.push(q[0], q[2], q[1], q[0], q[3], q[2]); else I.push(q[0], q[1], q[2], q[0], q[2], q[3]); };
+    if (a0 !== (at(i+1, j, k) > iso)) quad([cell(i, j-1, k-1), cell(i, j, k-1), cell(i, j, k), cell(i, j-1, k)], a0);
+    if (a0 !== (at(i, j+1, k) > iso)) quad([cell(i-1, j, k-1), cell(i-1, j, k), cell(i, j, k), cell(i, j, k-1)], a0);
+    if (a0 !== (at(i, j, k+1) > iso)) quad([cell(i-1, j-1, k), cell(i, j-1, k), cell(i, j, k), cell(i-1, j, k)], a0);
+  }
+  const nv = P.length/3; if (!nv || !I.length) return;
+  // to display coordinates
+  const pos = new Float32Array(nv*3);
+  for (let v = 0; v < nv; v++){ const L = vox2lps(P[v*3] + lo[0], P[v*3+1] + lo[1], P[v*3+2] + lo[2]); pos[v*3] = L[0] - C0[0]; pos[v*3+1] = L[2] - C0[2]; pos[v*3+2] = -(L[1] - C0[1]); }
+  // Taubin smoothing
+  const nb = Array.from({length: nv}, () => new Set());
+  for (let t = 0; t < I.length; t += 3){ const a = I[t], b = I[t+1], c = I[t+2]; nb[a].add(b).add(c); nb[b].add(a).add(c); nb[c].add(a).add(b); }
+  const tmp = new Float32Array(nv*3);
+  for (let it = 0; it < 16; it++){ const lam = it % 2 ? -0.53 : 0.5;
+    for (let v = 0; v < nv; v++){ let x = 0, y = 0, z = 0, n = 0; for (const u of nb[v]){ x += pos[u*3]; y += pos[u*3+1]; z += pos[u*3+2]; n++; } if (!n){ tmp.set(pos.subarray(v*3, v*3+3), v*3); continue; }
+      tmp[v*3] = pos[v*3] + lam*(x/n - pos[v*3]); tmp[v*3+1] = pos[v*3+1] + lam*(y/n - pos[v*3+1]); tmp[v*3+2] = pos[v*3+2] + lam*(z/n - pos[v*3+2]); }
+    pos.set(tmp); }
+  const g = makeGeom(pos, new Uint32Array(I), JAWW(id, pos));
+  let cx = 0, cy = 0, cz = 0; const l3 = [1e9,1e9,1e9], h3 = [-1e9,-1e9,-1e9];
+  for (let v = 0; v < nv; v++){ for (let a = 0; a < 3; a++){ const q = pos[v*3+a]; if (q < l3[a]) l3[a] = q; if (q > h3[a]) h3[a] = q; } cx += pos[v*3]; cy += pos[v*3+1]; cz += pos[v*3+2]; }
+  const cen = [cx/nv, cy/nv, cz/nv];
+  if (m){ m.lo = m.hi = m.cur = g; m.cen = cen; m.lo3 = l3; m.hi3 = h3; m.anchor = meatAnchor(pos); m.empty = false; }
+  else meshes[id] = {id, lo: g, hi: g, cur: g, cen, anchor: meatAnchor(pos), lo3: l3, hi3: h3, bone: BONE_OF(id), off:[0,0,0], vis:true, op:1, contra:false};
+  apply(); dirty = true;
+}
+/* ---- save / export / import (run-length encoded, gzipped) ---- */
+async function encode(){
+  const ids = new Set(EDIT_IDS), runs = []; let pv = -1, n = 0;
+  for (let o = 0; o < lab.length; o++){ const v = ids.has(lab[o]) ? lab[o] : 0; if (v === pv) n++; else { if (n) runs.push(pv, n); pv = v; n = 1; } } runs.push(pv, n);
+  const u = new Uint32Array(runs), cs = new Blob([u.buffer]).stream().pipeThrough(new CompressionStream('gzip')), buf = new Uint8Array(await new Response(cs).arrayBuffer());
+  let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+  return {format:'sbm-label-edits-1', dims:[NX, NY, NZ], ids: EDIT_IDS, names: Object.fromEntries(EDIT_IDS.map(i => [i, LAB[i] && LAB[i].name])), edited:[...EDITED], saved: new Date().toISOString(), data: btoa(s)};
+}
+async function decode(J){
+  if (J.format !== 'sbm-label-edits-1' || J.dims.join() !== [NX, NY, NZ].join()) throw new Error('not an edit file for this model');
+  const u = new Uint32Array(await gunzip(b64(J.data))), ids = new Set(J.ids); let o = 0;
+  for (let r = 0; r < u.length; r += 2){ const v = u[r], n = u[r+1];
+    for (let e = o + n; o < e; o++){ const c = lab[o]; if (v){ if (c === 0 || ids.has(c)) lab[o] = v; } else if (ids.has(c)) lab[o] = 0; } }
+  (J.edited && J.edited.length ? J.edited : J.ids).forEach(id => rebuild(+id)); drawAllMPR();
+}
+let svT = 0; function save(){ clearTimeout(svT); svT = setTimeout(async () => { try { localStorage.setItem('sbm_edits_v1', JSON.stringify(await encode())); } catch(e){} }, 800); }
+bar.querySelector('#edExp').onclick = async () => { const J = await encode(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(J)], {type:'application/json'})); a.download = 'suprahyoid_edits_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json'; a.click(); };
+bar.querySelector('#edImp').onclick = () => bar.querySelector('#edFile').click();
+bar.querySelector('#edFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await decode(JSON.parse(await f.text())); save(); } catch(err){ alert('Could not import: ' + err.message); } e.target.value = ''; };
+// restore this browser's saved edits once the volume is loaded
+(function wait(){ if (typeof lab === 'undefined' || !lab || !meshes[70]){ setTimeout(wait, 500); return; }
+  try { const s = localStorage.getItem('sbm_edits_v1'); if (s){ const J = JSON.parse(s); if (J.edited && J.edited.length) decode(J); } } catch(e){} })();
+window.SBM_EDITOR = {rebuild, encode, decode};
+})();
 
 </script>
 </body>
