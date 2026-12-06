@@ -1750,7 +1750,10 @@ async function decode(J){
   (J.edited && J.edited.length ? J.edited : J.ids).forEach(id => rebuild(+id)); drawAllMPR();
 }
 let svT = 0; function save(){ clearTimeout(svT); svT = setTimeout(async () => { try { localStorage.setItem('sbm_edits_v1', JSON.stringify(await encode())); } catch(e){} }, 800); }
-bar.querySelector('#edExp').onclick = async () => { const J = await encode(), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(J)], {type:'application/json'})); a.download = 'suprahyoid_edits_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json'; a.click(); };
+let DL = null; try { if (window.claude && claude.use) claude.use('downloads').then(d => DL = d).catch(() => {}); } catch(e){}
+bar.querySelector('#edExp').onclick = async () => { const J = await encode(), txt = JSON.stringify(J), fn = 'suprahyoid_edits_' + new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-') + '.json';
+  if (DL){ try { await DL.save({filename: fn, data: txt}); return; } catch(e){ if (e && /declin|cancel|abort/i.test(String(e.message || e.code || ''))) return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type:'application/json'})); a.download = fn; a.click(); };
 bar.querySelector('#edImp').onclick = () => bar.querySelector('#edFile').click();
 bar.querySelector('#edFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { await decode(JSON.parse(await f.text())); save(); } catch(err){ alert('Could not import: ' + err.message); } e.target.value = ''; };
 // restore this browser's saved edits once the volume is loaded
